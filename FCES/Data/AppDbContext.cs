@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using FCES.Models;
-using FCES.Controllers;
 
 namespace FCES.Data
 {

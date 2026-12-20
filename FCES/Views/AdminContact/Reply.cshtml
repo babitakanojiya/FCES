@@ -1,0 +1,142 @@
+﻿@model FCES.Models.Admin.ContactReplyViewModel
+@using FCES.Models.Admin
+@{
+    ViewData["Title"] = "Reply to Enquiry";
+    var c = Model.Contact;
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+        <partial name="_AdminNav" />
+
+        <div class="admin-heading mb-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb admin-breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Contacts">Contact Management</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Reply #@c.Id</li>
+                </ol>
+            </nav>
+            <h1 class="admin-title"><i class="fas fa-reply me-2"></i>Reply to Enquiry</h1>
+        </div>
+
+        @if (TempData["AdminSuccess"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>@TempData["AdminSuccess"]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        }
+        @if (TempData["AdminError"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-triangle me-2"></i>@TempData["AdminError"]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        }
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger admin-validation"></div>
+
+        <div class="row g-4">
+            <!-- original enquiry -->
+            <div class="col-12 col-lg-5">
+                <div class="card admin-table-card">
+                    <div class="card-body p-4">
+                        <h2 class="admin-card-heading">Original enquiry</h2>
+                        <dl class="admin-details">
+                            <dt>Name</dt><dd>@(c.FullName ?? "—")</dd>
+                            <dt>Email</dt><dd>@(c.Email ?? "—")</dd>
+                            <dt>Mobile</dt><dd>@(c.MobileNumber ?? "—")</dd>
+                            <dt>Subject</dt><dd>@(string.IsNullOrWhiteSpace(c.Subject) ? "—" : c.Subject)</dd>
+                            <dt>Submitted</dt><dd>@(c.CreatedDate?.ToString("dd MMM yyyy, hh:mm tt") ?? "—")</dd>
+                        </dl>
+                        <div class="admin-quote">@(string.IsNullOrWhiteSpace(c.Message) ? "(no message)" : c.Message)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- compose -->
+            <div class="col-12 col-lg-7">
+                <form method="post" asp-action="Reply" asp-route-id="@c.Id" class="card admin-table-card" id="reply-form">
+                    <div class="card-body p-4">
+                        <h2 class="admin-card-heading">Compose reply</h2>
+                        <input type="hidden" asp-for="Input.ContactId" />
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">To</label>
+                            <input type="text" class="form-control" value="@c.FullName <@c.Email>" readonly />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Input.Subject" class="form-label fw-semibold">Subject</label>
+                            <input asp-for="Input.Subject" class="form-control" maxlength="300" />
+                            <span asp-validation-for="Input.Subject" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-2">
+                            <label asp-for="Input.Body" class="form-label fw-semibold">Message</label>
+                            <textarea asp-for="Input.Body" class="form-control" rows="9" maxlength="10000"
+                                      placeholder="Write your reply. A greeting, your name and the company signature are added automatically."></textarea>
+                            <span asp-validation-for="Input.Body" class="text-danger small"></span>
+                        </div>
+                        <div class="form-text">The email uses the company template (logo, header and contact details) and quotes the original enquiry below your message.</div>
+                        @if (!Model.SmtpConfigured)
+                        {
+                            <div class="alert alert-warning small mt-3 mb-0">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Email is not configured on the server yet, so the reply will be saved as <strong>Failed</strong> and can be resent later.
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer bg-white d-flex flex-wrap gap-2 justify-content-end p-3">
+                        <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Contacts">Cancel</a>
+                        <button type="submit" class="btn admin-btn-brand" id="send-btn"><i class="fas fa-paper-plane me-1"></i>Send Email</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- conversation history -->
+        <h2 class="admin-section-title mt-4">Conversation history (@Model.History.Count)</h2>
+        @if (Model.History.Count == 0)
+        {
+            <p class="text-muted">No replies have been sent for this enquiry yet.</p>
+        }
+        @foreach (var h in Model.History)
+        {
+            <div class="card admin-table-card mb-3">
+                <div class="card-body p-3 p-md-4">
+                    <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                        <div>
+                            <strong>@h.Subject</strong>
+                            <div class="small text-muted">From @(h.SenderEmail ?? "—") to @h.RecipientEmail · @(h.CreatedBy ?? "")</div>
+                        </div>
+                        <div class="text-end">
+                            @if (h.Status == EmailStatus.Sent)
+                            {
+                                <span class="badge rounded-pill bg-success-subtle text-success admin-status"><i class="fas fa-check me-1"></i>Sent</span>
+                                <div class="small text-muted">@h.SentDate?.ToString("dd MMM yyyy, hh:mm tt")</div>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill bg-danger-subtle text-danger admin-status">@h.Status</span>
+                                <div class="small text-muted">@h.CreatedDate.ToString("dd MMM yyyy, hh:mm tt")</div>
+                            }
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(h.ErrorMessage))
+                    {
+                        <div class="alert alert-danger small py-2 mb-2"><strong>Error:</strong> @h.ErrorMessage</div>
+                    }
+                    <div class="admin-email-body">@Html.Raw(h.Body)</div>
+                    @if (h.Status == EmailStatus.Failed)
+                    {
+                        <form method="post" asp-controller="AdminEmail" asp-action="Retry" asp-route-id="@h.Id" class="mt-2">
+                            <input type="hidden" name="returnUrl" value="@Url.Action("Reply", new { id = c.Id })" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fas fa-redo me-1"></i>Resend</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("reply-form").addEventListener("submit", function () {
+            const btn = document.getElementById("send-btn");
+            setTimeout(function () { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Sending...'; }, 0);
+        });
+    </script>
+}

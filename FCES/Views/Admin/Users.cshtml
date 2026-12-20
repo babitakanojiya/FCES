@@ -1,0 +1,112 @@
+﻿@model FCES.Models.Admin.UserListViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var query = Model.Query;
+
+    string SortUrl(string column)
+    {
+        string dir = query.Sort == column && !query.Descending ? "desc" : "asc";
+        return Url.Action(Model.Action, new { status = query.Status, q = query.Q, role = query.Role, pageSize = query.PageSize, sort = column, dir })!;
+    }
+    string SortIcon(string column) => query.Sort != column ? "fas fa-sort opacity-50" : (query.Descending ? "fas fa-sort-down" : "fas fa-sort-up");
+    string returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+
+        <partial name="_AdminNav" />
+
+        <partial name="_ListToolbar" model="Model" />
+
+        @if (!Model.HasStatusColumn)
+        {
+            <div class="alert alert-warning admin-setup-note" role="alert">
+                <i class="fas fa-info-circle me-2"></i>
+                User status is not tracked yet: the <code>Users</code> table has no <code>IsActive</code> column, so all users are listed and can log in.
+                Run <code>Database/Scripts/001_Add_IsActive_To_Users.sql</code> (after approval) to enable Active / Inactive status.
+            </div>
+        }
+
+        <div class="card admin-table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th><a href="@SortUrl("id")">ID <i class="@SortIcon("id")"></i></a></th>
+                            <th><a href="@SortUrl("name")">Name <i class="@SortIcon("name")"></i></a></th>
+                            <th><a href="@SortUrl("email")">Email <i class="@SortIcon("email")"></i></a></th>
+                            <th><a href="@SortUrl("mobile")">Mobile <i class="@SortIcon("mobile")"></i></a></th>
+                            <th><a href="@SortUrl("course")">Course <i class="@SortIcon("course")"></i></a></th>
+                            <th><a href="@SortUrl("role")">Role <i class="@SortIcon("role")"></i></a></th>
+                            <th>Status</th>
+                            <th><a href="@SortUrl("created")">Created Date <i class="@SortIcon("created")"></i></a></th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Items.Count == 0)
+                        {
+                            <tr><td colspan="9" class="text-center text-muted py-5"><i class="fas fa-inbox fa-2x d-block mb-2"></i>No users found.</td></tr>
+                        }
+                        @foreach (var u in Model.Items)
+                        {
+                            <tr>
+                                <td class="text-muted">#@u.Id</td>
+                                <td class="fw-semibold">@u.Name</td>
+                                <td><a href="mailto:@u.Email" class="admin-link">@u.Email</a></td>
+                                <td>@u.Mobile</td>
+                                <td>@(string.IsNullOrWhiteSpace(u.Course) ? "—" : u.Course)</td>
+                                <td>
+                                    <span class="badge @(string.Equals(u.Role, "Admin", StringComparison.OrdinalIgnoreCase) ? "bg-dark" : "bg-light text-dark border")">@u.Role</span>
+                                </td>
+                                <td>
+                                    @if (u.IsActive == true)
+                                    {
+                                        <span class="badge rounded-pill bg-success-subtle text-success admin-status"><i class="fas fa-circle me-1"></i>Active</span>
+                                    }
+                                    else if (u.IsActive == false)
+                                    {
+                                        <span class="badge rounded-pill bg-secondary-subtle text-secondary admin-status"><i class="fas fa-circle me-1"></i>Inactive</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-light text-muted border admin-status">Not tracked</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap">@(u.CreatedDate?.ToString("dd MMM yyyy") ?? "—")</td>
+                                <td class="text-end text-nowrap">
+                                    <a class="btn btn-sm btn-outline-primary" href="mailto:@u.Email" title="Send email"><i class="fas fa-envelope"></i></a>
+                                    <a class="btn btn-sm btn-outline-secondary" href="tel:@u.Mobile" title="Call"><i class="fas fa-phone"></i></a>
+                                    @if (Model.HasStatusColumn && u.Id != Model.CurrentUserId)
+                                    {
+                                        <form method="post" asp-action="SetUserStatus" class="d-inline">
+                                            <input type="hidden" name="id" value="@u.Id" />
+                                            <input type="hidden" name="active" value="@((u.IsActive != true).ToString().ToLower())" />
+                                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                            @if (u.IsActive == true)
+                                            {
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Deactivate"
+                                                        onclick="return confirm('Deactivate @u.Name? They will not be able to log in.');">
+                                                    <i class="fas fa-user-slash"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-sm btn-outline-success" title="Activate"><i class="fas fa-user-check"></i></button>
+                                            }
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <partial name="_ListPager" model="Model" />
+    </div>
+</div>

@@ -631,3 +631,8 @@
 .section-title:hover .title-text::after {
     width: 100%;
 }
+
+/* Let the two-column layout shrink on small screens (content was running off-screen on phones) */
+.placement-container > * {
+    min-width: 0;
+}

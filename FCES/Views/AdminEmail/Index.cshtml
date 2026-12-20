@@ -1,0 +1,110 @@
+﻿@model FCES.Models.Admin.EmailLogListViewModel
+@using FCES.Models.Admin
+@{
+    ViewData["Title"] = Model.Title;
+    var query = Model.Query;
+    Model.ExtraRouteValues["type"] = Model.EmailType;
+
+    string SortUrl(string column)
+    {
+        string dir = query.Sort == column && !query.Descending ? "desc" : "asc";
+        return Url.Action(Model.Action, new { status = query.Status, q = query.Q, type = Model.EmailType, pageSize = query.PageSize, sort = column, dir })!;
+    }
+    string SortIcon(string column) => query.Sort != column ? "fas fa-sort opacity-50" : (query.Descending ? "fas fa-sort-down" : "fas fa-sort-up");
+    string TypeLabel(string t) => t switch
+    {
+        EmailTypes.CertificateActivation => "Certificate activation",
+        EmailTypes.CertificateGenerated => "Certificate generated",
+        EmailTypes.ContactReply => "Contact reply",
+        EmailTypes.RegistrationConfirmation => "Registration confirmation",
+        EmailTypes.ContactNotification => "New enquiry (to admin)",
+        EmailTypes.CertificateRenewal => "Renewal reminder",
+        _ => t
+    };
+    string returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+        <partial name="_AdminNav" />
+        <partial name="~/Views/Admin/_ListToolbar.cshtml" model="Model" />
+
+        @if (!Model.ModuleReady)
+        {
+            <partial name="_ModuleSetupNotice" />
+        }
+        else if (!Model.SmtpConfigured)
+        {
+            <div class="alert alert-warning small"><i class="fas fa-exclamation-triangle me-1"></i>Email is not configured on the server: the Gmail App Password is missing (environment variable <code>Smtp__Password</code>, or user-secrets on your PC) or the <code>Smtp</code> settings in <code>appsettings.json</code> are empty. Emails are recorded as Failed until it is set up.</div>
+        }
+
+        <div class="card admin-table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th><a href="@SortUrl("id")">ID <i class="@SortIcon("id")"></i></a></th>
+                            <th><a href="@SortUrl("type")">Type <i class="@SortIcon("type")"></i></a></th>
+                            <th><a href="@SortUrl("to")">Recipient <i class="@SortIcon("to")"></i></a></th>
+                            <th><a href="@SortUrl("subject")">Subject <i class="@SortIcon("subject")"></i></a></th>
+                            <th><a href="@SortUrl("created")">Date <i class="@SortIcon("created")"></i></a></th>
+                            <th><a href="@SortUrl("status")">Status <i class="@SortIcon("status")"></i></a></th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Items.Count == 0)
+                        {
+                            <tr><td colspan="7" class="text-center text-muted py-5"><i class="fas fa-inbox fa-2x d-block mb-2"></i>No emails found.</td></tr>
+                        }
+                        @foreach (var e in Model.Items)
+                        {
+                            <tr>
+                                <td class="text-muted">#@e.Id</td>
+                                <td class="text-nowrap">@TypeLabel(e.EmailType)</td>
+                                <td>@e.RecipientEmail</td>
+                                <td>
+                                    @e.Subject
+                                    @if (!string.IsNullOrEmpty(e.AttachmentName))
+                                    {
+                                        <div class="small text-muted"><i class="fas fa-paperclip"></i> @e.AttachmentName</div>
+                                    }
+                                </td>
+                                <td class="text-nowrap">@((e.SentDate ?? e.CreatedDate).ToString("dd MMM yyyy, hh:mm tt"))</td>
+                                <td>
+                                    @if (e.Status == EmailStatus.Sent)
+                                    {
+                                        <span class="badge rounded-pill bg-success-subtle text-success admin-status"><i class="fas fa-check me-1"></i>Sent</span>
+                                    }
+                                    else if (e.Status == EmailStatus.Failed)
+                                    {
+                                        <span class="badge rounded-pill bg-danger-subtle text-danger admin-status" title="@e.ErrorMessage">Failed</span>
+                                        <div class="small text-danger admin-error-text">@e.ErrorMessage</div>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-light text-muted border admin-status">Pending</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a class="btn btn-sm btn-outline-dark" asp-action="Details" asp-route-id="@e.Id" title="View email"><i class="fas fa-eye"></i></a>
+                                    @if (e.Status == EmailStatus.Failed)
+                                    {
+                                        <form method="post" asp-action="Retry" asp-route-id="@e.Id" class="d-inline">
+                                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Send again"><i class="fas fa-redo me-1"></i>Resend</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <partial name="~/Views/Admin/_ListPager.cshtml" model="Model" />
+    </div>
+</div>

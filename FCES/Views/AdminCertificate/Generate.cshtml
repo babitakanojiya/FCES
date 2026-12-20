@@ -1,0 +1,229 @@
+﻿@model FCES.Models.Admin.GenerateCertificateViewModel
+@using FCES.Models.Admin
+@{
+    ViewData["Title"] = "Generate Certificate";
+    var i = Model.Input;
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+        <partial name="_AdminNav" />
+
+        <div class="admin-heading mb-3">
+            <h1 class="admin-title"><i class="fas fa-file-signature me-2"></i>Generate Certificate</h1>
+            <p class="admin-subtitle mb-0">Select a student, fill in the certificate details, preview the PDF, then generate and email it.</p>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger admin-validation"></div>
+        @if (!Model.SmtpConfigured)
+        {
+            <div class="alert alert-warning small">
+                <i class="fas fa-exclamation-triangle me-1"></i>Email is not configured on the server yet. Certificates are still generated and saved; the email is recorded as <strong>Failed</strong> and can be resent from Email History once email is set up.
+            </div>
+        }
+
+        <form method="post" asp-action="Generate" id="generate-form" novalidate>
+            <div class="row g-4">
+
+                <!-- 1. Student -->
+                <div class="col-12 col-lg-6">
+                    <div class="card admin-table-card h-100">
+                        <div class="card-body p-4">
+                            <h2 class="admin-card-heading"><span class="admin-step">1</span>Student</h2>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="student-select">Registered student</label>
+                                <select id="student-select" asp-for="Input.UserId" class="form-select">
+                                    <option value="">— Select a student (or enter details below) —</option>
+                                    @foreach (var s in Model.Students)
+                                    {
+                                        <option value="@s.Id">@s.Name — @s.Email</option>
+                                    }
+                                </select>
+                                <div class="form-text">Selecting a student fills in their registered details automatically.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="Input.StudentName" class="form-label fw-semibold">Student name <span class="text-danger">*</span></label>
+                                <input asp-for="Input.StudentName" class="form-control" id="student-name" maxlength="100" />
+                                <span asp-validation-for="Input.StudentName" class="text-danger small"></span>
+                                <div class="form-text">Printed on the certificate exactly as entered.</div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-7">
+                                    <label asp-for="Input.StudentEmail" class="form-label fw-semibold">Student email <span class="text-danger">*</span></label>
+                                    <input asp-for="Input.StudentEmail" type="email" class="form-control" id="student-email" maxlength="300" />
+                                    <span asp-validation-for="Input.StudentEmail" class="text-danger small"></span>
+                                </div>
+                                <div class="col-12 col-sm-5">
+                                    <label asp-for="Input.StudentMobile" class="form-label fw-semibold">Mobile number</label>
+                                    <input asp-for="Input.StudentMobile" class="form-control" id="student-mobile" maxlength="30" />
+                                    <span asp-validation-for="Input.StudentMobile" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Certificate -->
+                <div class="col-12 col-lg-6">
+                    <div class="card admin-table-card h-100">
+                        <div class="card-body p-4">
+                            <h2 class="admin-card-heading"><span class="admin-step">2</span>Certificate</h2>
+                            <div class="mb-3">
+                                <label asp-for="Input.CourseName" class="form-label fw-semibold">Course name <span class="text-danger">*</span></label>
+                                <input asp-for="Input.CourseName" class="form-control" id="course-name" list="course-list" maxlength="200" />
+                                <datalist id="course-list">
+                                    @foreach (var course in Model.Courses)
+                                    {
+                                        <option value="@course"></option>
+                                    }
+                                </datalist>
+                                <span asp-validation-for="Input.CourseName" class="text-danger small"></span>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-sm-7">
+                                    <label asp-for="Input.CertificateName" class="form-label fw-semibold">Certificate name / type <span class="text-danger">*</span></label>
+                                    <input asp-for="Input.CertificateName" class="form-control" list="certname-list" maxlength="200" />
+                                    <datalist id="certname-list">
+                                        <option value="Certificate of Completion"></option>
+                                        <option value="Certificate of Achievement"></option>
+                                        <option value="Certificate of Training"></option>
+                                        <option value="Certificate of Qualification"></option>
+                                    </datalist>
+                                    <span asp-validation-for="Input.CertificateName" class="text-danger small"></span>
+                                </div>
+                                <div class="col-12 col-sm-5">
+                                    <label asp-for="Input.CertificateNo" class="form-label fw-semibold">Certificate number <span class="text-danger">*</span></label>
+                                    <input asp-for="Input.CertificateNo" class="form-control" maxlength="50" />
+                                    <span asp-validation-for="Input.CertificateNo" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="mb-0">
+                                <label asp-for="Input.Description" class="form-label fw-semibold">Certificate description</label>
+                                <textarea asp-for="Input.Description" class="form-control" rows="3" maxlength="1000"
+                                          placeholder="e.g. Completed 80 hours of classroom and practical training and passed the General, Specific and Practical examinations."></textarea>
+                                <span asp-validation-for="Input.Description" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Dates -->
+                <div class="col-12 col-lg-6">
+                    <div class="card admin-table-card h-100">
+                        <div class="card-body p-4">
+                            <h2 class="admin-card-heading"><span class="admin-step">3</span>Dates</h2>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-4">
+                                    <label asp-for="Input.IssueDate" class="form-label fw-semibold">Issue date <span class="text-danger">*</span></label>
+                                    <input asp-for="Input.IssueDate" type="date" class="form-control" />
+                                    <span asp-validation-for="Input.IssueDate" class="text-danger small"></span>
+                                </div>
+                                <div class="col-6 col-sm-4">
+                                    <label asp-for="Input.ValidFrom" class="form-label fw-semibold">Valid from <span class="text-danger">*</span></label>
+                                    <input asp-for="Input.ValidFrom" type="date" class="form-control" id="valid-from" />
+                                    <span asp-validation-for="Input.ValidFrom" class="text-danger small"></span>
+                                </div>
+                                <div class="col-6 col-sm-4">
+                                    <label asp-for="Input.ValidTo" class="form-label fw-semibold">Valid to <span class="text-danger">*</span></label>
+                                    <input asp-for="Input.ValidTo" type="date" class="form-control" id="valid-to" />
+                                    <span asp-validation-for="Input.ValidTo" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="small mt-2" id="period-info"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Template -->
+                <div class="col-12 col-lg-6">
+                    <div class="card admin-table-card h-100">
+                        <div class="card-body p-4">
+                            <h2 class="admin-card-heading"><span class="admin-step">4</span>Template</h2>
+                            <div class="row g-3">
+                                @foreach (var t in CertificateTemplates.All)
+                                {
+                                    <div class="col-12 col-sm-6">
+                                        <label class="admin-template-option">
+                                            <input type="radio" name="Input.TemplateCode" value="@t.Code" checked="@(i.TemplateCode == t.Code)" />
+                                            <span class="admin-template-card">
+                                                <span class="admin-template-swatch admin-template-@t.Code"></span>
+                                                <strong>@t.Name</strong>
+                                                <small class="text-muted">@t.Description</small>
+                                            </span>
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                            <span asp-validation-for="Input.TemplateCode" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- actions -->
+            <div class="card admin-table-card mt-4">
+                <div class="card-body p-3 d-flex flex-wrap align-items-center gap-3">
+                    <div class="form-check me-auto">
+                        <input asp-for="Input.SendEmail" class="form-check-input" />
+                        <label asp-for="Input.SendEmail" class="form-check-label">Email the certificate PDF to the student</label>
+                    </div>
+                    <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Certificates">Cancel</a>
+                    <button type="submit" class="btn btn-outline-dark" formaction="@Url.Action("Preview", "AdminCertificate")" formtarget="_blank" id="preview-btn">
+                        <i class="fas fa-eye me-1"></i>Preview PDF
+                    </button>
+                    <button type="submit" class="btn admin-btn-brand" id="generate-btn">
+                        <i class="fas fa-file-signature me-1"></i>Generate Certificate
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const select = document.getElementById("student-select");
+            const fields = { name: "student-name", email: "student-email", mobile: "student-mobile", course: "course-name" };
+
+            // fetch the selected student's registered details
+            select.addEventListener("change", async function () {
+                if (!select.value) return;
+                try {
+                    const res = await fetch("@Url.Action("Student", "AdminCertificate")/" + encodeURIComponent(select.value), { headers: { "Accept": "application/json" } });
+                    if (!res.ok) return;
+                    const s = await res.json();
+                    document.getElementById(fields.name).value = s.name || "";
+                    document.getElementById(fields.email).value = s.email || "";
+                    document.getElementById(fields.mobile).value = s.mobile || "";
+                    if (s.course && !document.getElementById(fields.course).value) document.getElementById(fields.course).value = s.course;
+                } catch (e) { /* keep manual entry */ }
+            });
+
+            // validity period check
+            const from = document.getElementById("valid-from"), to = document.getElementById("valid-to"), info = document.getElementById("period-info");
+            function check() {
+                to.min = from.value || "";
+                if (!from.value || !to.value) { info.textContent = ""; return true; }
+                const p1 = from.value.split("-"), p2 = to.value.split("-");
+                const f = new Date(+p1[0], +p1[1] - 1, +p1[2]), t = new Date(+p2[0], +p2[1] - 1, +p2[2]);
+                if (t < f) { info.className = "small mt-2 text-danger"; info.textContent = "'Valid to' must be the same as or later than 'Valid from'."; return false; }
+                const days = Math.round((t - f) / 86400000) + 1;
+                info.className = "small mt-2 text-muted"; info.textContent = "Valid for " + days + " days.";
+                return true;
+            }
+            from.addEventListener("change", check); to.addEventListener("change", check); check();
+
+            // prevent double submission of "Generate" (preview can be opened any number of times)
+            const form = document.getElementById("generate-form"), btn = document.getElementById("generate-btn");
+            form.addEventListener("submit", function (e) {
+                if (!check()) { e.preventDefault(); return; }
+                if (e.submitter && e.submitter.id === "generate-btn") {
+                    setTimeout(function () { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Generating...'; }, 0);
+                }
+            });
+        })();
+    </script>
+}

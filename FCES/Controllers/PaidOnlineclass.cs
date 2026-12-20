@@ -23,11 +23,17 @@ namespace FCES.Controllers
 
             try
             {
-                string conStr = _configuration.GetConnectionString("DefaultConnection");
+                string? conStr = _configuration.GetConnectionString("DefaultConnection");
+
+                if (string.IsNullOrEmpty(conStr))
+                {
+                    ViewBag.Error = "Database connection is not configured.";
+                    return View(courses);
+                }
 
                 using (SqlConnection con = new SqlConnection(conStr))
                 {
-                    SqlCommand cmd = new SqlCommand(
+                    using SqlCommand cmd = new SqlCommand(
                         @"SELECT ParentCourse, ChildCourse, VideoUrl 
                   FROM CourseMaster 
                   WHERE IsActive = 1
@@ -40,7 +46,7 @@ namespace FCES.Controllers
                     {
                         while (dr.Read())
                         {
-                            string url = dr["VideoUrl"]?.ToString();
+                            string? url = dr["VideoUrl"]?.ToString();
 
                             // ✅ Fix YouTube URL
                             if (!string.IsNullOrEmpty(url) && url.Contains("watch?v="))

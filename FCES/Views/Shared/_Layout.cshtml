@@ -4,298 +4,275 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Advantech</title>
+
+    <!-- Bootstrap 5 (local copy in wwwroot/lib, referenced ONLY here for the whole application) -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="~/css/site.css" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Site styles (loaded after Bootstrap so they can override it) -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 
 <body>
     @{
         var isLoginPage = ViewContext.RouteData.Values["controller"]?.ToString() == "Account"
         && ViewContext.RouteData.Values["action"]?.ToString() == "Login";
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+        bool isLoggedIn = User.Identity?.IsAuthenticated == true || Context.Session.GetString("UserName") != null;
+
+        bool aboutActive = currentController == "AboutUs" || currentController == "missionandvission";
+        bool servicesActive = currentController == "trainingandcertification" || currentController == "nondestruction"
+                              || currentController == "thirdpartmechanical" || currentController == "manpowersupply";
+        bool coursesActive = currentController == "Offlineclass" || currentController == "PaidOnlineclass"
+                             || currentController == "Certificate_Verification";
     }
-    <header class="header">
-        <div class="container">
-            <div class="header-left">
-                <img src="~/image/logo.jpeg" alt="FCS Logo" class="logo" />
-            </div>
 
-            <div class="header-center">
-                <h1>FOURM CONSULTING AND ENGINEERS SERVICES (FCES)</h1>
-            </div>
+    <!-- ===================================================== -->
+    <!-- COMMON SITE HEADER (shared by every page / module)     -->
+    <!-- ===================================================== -->
+    <header class="site-header fixed-top" id="site-header">
 
-            <div class="header-right">
-                <p><strong>Email:</strong> info@fcs.com</p>
-                <p><strong>Contact:</strong> +91 98765 43210</p>
+        <!-- Top info bar (tablet & desktop) -->
+        <div class="site-topbar d-none d-md-block">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="topbar-info">
+                    <span><i class="fas fa-envelope"></i> info@fcs.com</span>
+                    <span class="topbar-sep">|</span>
+                    <span><i class="fas fa-phone"></i> +91 98765 43210</span>
+                    <span class="topbar-sep">|</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Mumbai, India</span>
+                </div>
+                <div class="topbar-links">
+                    <a asp-controller="Certificate_Verification" asp-action="Index"><i class="fas fa-certificate"></i> Verify Certificate</a>
+                    <span class="topbar-sep">|</span>
+                    <a asp-controller="Registration" asp-action="Index"><i class="fas fa-user-plus"></i> Student Registration</a>
+                </div>
             </div>
         </div>
-    </header>
-    <header>
-        @{
-            var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-            var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
-        }
 
-        <nav class="navbar">
+        <!-- Main navigation bar -->
+        <nav class="navbar navbar-expand-xl navbar-dark site-navbar" aria-label="Main navigation">
+            <div class="container">
 
-            <div class="container nav-container">
-                <div class="menu-toggle" id="menu-toggle">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
+                <a class="navbar-brand site-brand" asp-controller="Home" asp-action="Index">
+                    <img src="~/image/logo.jpeg" alt="FCES Logo" class="site-logo" />
+                    <span class="site-brand-text">
+                        <span class="site-brand-name">FCES</span>
+                        <span class="site-brand-tagline">Fourm Consulting and Engineers Services</span>
+                    </span>
+                </a>
 
-                <ul class="nav-list" id="nav-list">
+                <button class="navbar-toggler site-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+                        aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                    <li>
-                        <a asp-controller="Home" asp-action="Index"
-                           class="@(currentController == "Home" ? "active" : "")">
-                            HOME
-                        </a>
-                    </li>
+                <div class="collapse navbar-collapse" id="siteNav">
+                    <ul class="navbar-nav ms-auto align-items-xl-center">
 
-                    <li class="dropdown">
-                        <a href="#" class="@((currentController == "AboutUs" || currentController == "missionandvission") ? "active" : "")">
-                            About Us ▼
-                        </a>
-
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a asp-controller="AboutUs" asp-action="Index"
-                                   class="@(currentController == "AboutUs" ? "active" : "")">
-                                    About Us
-                                </a>
-                            </li>
-
-                            <li>
-                                <a asp-controller="missionandvission" asp-action="Index"
-                                   class="@(currentController == "missionandvission" ? "active" : "")">
-                                    Our Mission & Our Vision
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="dropdown">
-                        <a href="#" class="@((currentController == "trainingandcertification" || currentController == "nondestruction" || currentController=="thirdpartmechanical" || currentController=="manpowersupply") ? "active" : "")">
-                            Services ▼
-                        </a>
-
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a asp-controller="trainingandcertification" asp-action="Index"
-                                   class="@(currentController == "trainingandcertification" ? "active" : "")">
-                                    Training and certification
-                                </a>
-                            </li>
-
-                            <li>
-                                <a asp-controller="nondestruction" asp-action="Index"
-                                   class="@(currentController == "nondestruction" ? "active" : "")">
-                                    Non-Destructive Testing & Inspection Services
-                                </a>
-                            </li>
-                             <li>
-                                <a asp-controller="thirdpartmechanical" asp-action="Index"
-                                   class="@(currentController == "thirdpartmechanical" ? "active" : "")">
-                                    Third-Party Mechanical Inspection Services
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-controller="manpowersupply" asp-action="Index"
-                                   class="@(currentController == "manpowersupply" ? "active" : "")">
-                                    Manpower Supply Services
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="dropdown">
-                        <a href="#" class="@((currentController == "Offlineclass" || currentController == "PaidOnlineclass" || currentController=="Certificate_Verification") ? "active" : "")">
-                            COURSES & CERTIFICATIONS ▼
-                        </a>
-
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a asp-controller="Offlineclass" asp-action="Index"
-                                   class="@(currentController == "Offlineclass" ? "active" : "")">
-                                    Off line (Classroom) Certification Programs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a asp-controller="PaidOnlineclass" asp-action="Index"
-                                   class="@(currentController == "PaidOnlineclass" ? "active" : "")">
-                                    Paid Online Courses (e-Learning)
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-controller="Certificate_Verification" asp-action="Index"
-                                   class="@(currentController == "Certificate_Verification" ? "active" : "")">
-                                    Certificate Verification
-                                </a>
-                            </li>
-
-                            
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a asp-controller="Placement" asp-action="Index"
-                           class="@(currentController == "Placement" ? "active" : "")">
-                            Placement
-                        </a>
-                    </li>
-
-                    <li>
-                        <a asp-controller="Gallery" asp-action="Index"
-                           class="@(currentController == "Gallery" ? "active" : "")">
-                            GALLERY
-                        </a>
-                    </li>
-
-                    <li>
-                        <a asp-controller="Blogvideo" asp-action="Index"
-                           class="@(currentController == "Blogvideo" ? "active" : "")">
-                            BLOGS
-                        </a>
-                    </li>
-
-                    <li>
-                        <a asp-controller="Contact" asp-action="Index"
-                           class="@(currentController == "Contact" ? "active" : "")">
-                            CONTACT
-                        </a>
-                    </li>
-                    @* <li class="login-btn">
-                        <a asp-controller="Account" asp-action="Login">Login</a>
-                    </li> *@
-                    @if (Context.Session.GetString("UserName") != null)
-                    {
-                        @* <li><a asp-controller="Home" asp-action="Dashboard">Dashboard</a></li> *@
-                        <li><a asp-controller="Account" asp-action="Logout">Logout</a></li>
-                    }
-                    else
-                    {
-                        <li class="login-btn">
-                            <a asp-controller="Account" asp-action="Login">Login</a>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
-                    }
-                   @*  @if (Context.Session.GetString("UserName") != null)
-                    {
-                        <li><a asp-controller="Account" asp-action="Logout">Logout</a></li>
-                    }
-                    else
-                    {
-                        <li><a asp-controller="Account" asp-action="Login">Login</a></li>
-                    } *@
-                </ul>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(aboutActive ? "active" : "")" href="#" id="navAbout" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">About Us</a>
+                            <ul class="dropdown-menu" aria-labelledby="navAbout">
+                                <li><a class="dropdown-item @(currentController == "AboutUs" ? "active" : "")" asp-controller="AboutUs" asp-action="Index">About Us</a></li>
+                                <li><a class="dropdown-item @(currentController == "missionandvission" ? "active" : "")" asp-controller="missionandvission" asp-action="Index">Our Mission &amp; Our Vision</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(servicesActive ? "active" : "")" href="#" id="navServices" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                            <ul class="dropdown-menu" aria-labelledby="navServices">
+                                <li><a class="dropdown-item @(currentController == "trainingandcertification" ? "active" : "")" asp-controller="trainingandcertification" asp-action="Index">Training and Certification</a></li>
+                                <li><a class="dropdown-item @(currentController == "nondestruction" ? "active" : "")" asp-controller="nondestruction" asp-action="Index">Non-Destructive Testing &amp; Inspection Services</a></li>
+                                <li><a class="dropdown-item @(currentController == "thirdpartmechanical" ? "active" : "")" asp-controller="thirdpartmechanical" asp-action="Index">Third-Party Mechanical Inspection Services</a></li>
+                                <li><a class="dropdown-item @(currentController == "manpowersupply" ? "active" : "")" asp-controller="manpowersupply" asp-action="Index">Manpower Supply Services</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(coursesActive ? "active" : "")" href="#" id="navCourses" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">Courses &amp; Certifications</a>
+                            <ul class="dropdown-menu" aria-labelledby="navCourses">
+                                <li><a class="dropdown-item @(currentController == "Offlineclass" ? "active" : "")" asp-controller="Offlineclass" asp-action="Index">Offline (Classroom) Certification Programs</a></li>
+                                <li><a class="dropdown-item @(currentController == "PaidOnlineclass" ? "active" : "")" asp-controller="PaidOnlineclass" asp-action="Index">Paid Online Courses (e-Learning)</a></li>
+                                <li><a class="dropdown-item @(currentController == "Certificate_Verification" ? "active" : "")" asp-controller="Certificate_Verification" asp-action="Index">Certificate Verification</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Placement" ? "active" : "")" asp-controller="Placement" asp-action="Index">Placement</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Gallery" ? "active" : "")" asp-controller="Gallery" asp-action="Index">Gallery</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Blogvideo" ? "active" : "")" asp-controller="Blogvideo" asp-action="Index">Blogs</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Contact" ? "active" : "")" asp-controller="Contact" asp-action="Index">Contact</a>
+                        </li>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController?.StartsWith("Admin") == true ? "active" : "")" asp-controller="Admin" asp-action="Dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            </li>
+                        }
+
+                        @if (isLoggedIn)
+                        {
+                            <li class="nav-item site-nav-cta">
+                                <a class="btn btn-sm site-btn-login" asp-controller="Account" asp-action="Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item site-nav-cta">
+                                <a class="btn btn-sm site-btn-login" asp-controller="Account" asp-action="Login"><i class="fas fa-user"></i> Login</a>
+                            </li>
+                        }
+
+                        <!-- Quick links shown inside the mobile menu only -->
+                        <li class="nav-item d-md-none site-nav-mobile-extra">
+                            <a class="nav-link" asp-controller="Registration" asp-action="Index"><i class="fas fa-user-plus"></i> Student Registration</a>
+                        </li>
+                        <li class="nav-item d-md-none site-nav-mobile-extra">
+                            <span class="nav-link site-nav-contact"><i class="fas fa-phone"></i> +91 98765 43210 &nbsp;·&nbsp; <i class="fas fa-envelope"></i> info@fcs.com</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </nav>
-        <div class="menu-overlay" id="menu-overlay"></div>
-</header>
+    </header>
+    <!-- ===================== END COMMON SITE HEADER ===================== -->
 
-<hr />
-
-    <main role="main" class="pb-3">
+    <main role="main" class="site-main pb-3">
         @RenderBody()
     </main>
 
-    @* <footer>
-        <p>&copy; 2025 - FCS Engineering Pvt. Ltd.</p>
-    </footer>
- *@
-    <footer class="mech-footer">
+    <!-- ===================================================== -->
+    <!-- COMMON SITE FOOTER (shared by every page / module)     -->
+    <!-- ===================================================== -->
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="site-footer-main">
+                <div class="row g-4 g-lg-5">
 
-        <!-- WAVES -->
-        <div class="waves">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+                    <!-- Brand -->
+                    <div class="col-12 col-lg-4">
+                        <a class="site-footer-brand" asp-controller="Home" asp-action="Index">
+                            <img src="~/image/logo.jpeg" alt="FCES Logo" class="site-footer-logo" />
+                            <span class="site-footer-brand-text">
+                                <span class="site-footer-name">FCES</span>
+                                <span class="site-footer-tagline">Fourm Consulting and Engineers Services</span>
+                            </span>
+                        </a>
+                        <p class="site-footer-about">
+                            Delivering advanced mechanical inspection, NDT services,
+                            certification, and engineering excellence.
+                        </p>
+                        <a class="btn site-footer-cta" asp-controller="Certificate_Verification" asp-action="Index">
+                            <i class="fas fa-certificate me-2"></i>Verify a Certificate
+                        </a>
+                    </div>
 
-        <div class="container mech-container">
+                    <!-- Quick links -->
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <h3 class="site-footer-title">Quick Links</h3>
+                        <ul class="site-footer-links">
+                            <li><a asp-controller="Home" asp-action="Index"><i class="fas fa-angle-right"></i>Home</a></li>
+                            <li><a asp-controller="AboutUs" asp-action="Index"><i class="fas fa-angle-right"></i>About Us</a></li>
+                            <li><a asp-controller="PaidOnlineclass" asp-action="Index"><i class="fas fa-angle-right"></i>Online Courses</a></li>
+                            <li><a asp-controller="Placement" asp-action="Index"><i class="fas fa-angle-right"></i>Placement</a></li>
+                            <li><a asp-controller="Contact" asp-action="Index"><i class="fas fa-angle-right"></i>Contact Us</a></li>
+                        </ul>
+                    </div>
 
-            <!-- COMPANY -->
-            <div class="mech-col">
-                <h2 class="logo">⚙ FCES</h2>
-                <p>
-                    Delivering advanced mechanical inspection, NDT services,
-                    certification, and engineering excellence.
-                </p>
+                    <!-- Services -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <h3 class="site-footer-title">Our Services</h3>
+                        <ul class="site-footer-links">
+                            <li><a asp-controller="trainingandcertification" asp-action="Index"><i class="fas fa-angle-right"></i>Training &amp; Certification</a></li>
+                            <li><a asp-controller="nondestruction" asp-action="Index"><i class="fas fa-angle-right"></i>NDT &amp; Inspection</a></li>
+                            <li><a asp-controller="thirdpartmechanical" asp-action="Index"><i class="fas fa-angle-right"></i>Third-Party Inspection</a></li>
+                            <li><a asp-controller="manpowersupply" asp-action="Index"><i class="fas fa-angle-right"></i>Manpower Supply</a></li>
+                            <li><a asp-controller="Offlineclass" asp-action="Index"><i class="fas fa-angle-right"></i>Classroom Programs</a></li>
+                        </ul>
+                    </div>
 
-                <div class="mech-social">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <!-- Contact -->
+                    <div class="col-12 col-md-4 col-lg-3">
+                        <h3 class="site-footer-title">Contact Us</h3>
+                        <ul class="site-footer-contact">
+                            <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:info@fcs.com">info@fcs.com</a></li>
+                            <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+919876543210">+91 98765 43210</a></li>
+                            <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Mumbai, India</span></li>
+                        </ul>
+                    </div>
+
                 </div>
             </div>
-
-            <!-- LINKS -->
-            <div class="mech-col">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
-                    <li><a asp-controller="AboutUs" asp-action="Index">About</a></li>
-                    <li><a asp-controller="Contact" asp-action="Index">Contact</a></li>
-                    <li><a asp-controller="Gallery" asp-action="Index">Gallery</a></li>
-                </ul>
-            </div>
-
-            <!-- SERVICES -->
-            <div class="mech-col">
-                <h3>Core Services</h3>
-                <ul>
-                    <li>⚙ NDT Inspection</li>
-                    <li>⚙ Mechanical Testing</li>
-                    <li>⚙ Certification</li>
-                    <li>⚙ Manpower Supply</li>
-                </ul>
-            </div>
-
-            <!-- CONTACT -->
-            <div class="mech-col">
-                <h3>Contact</h3>
-                <p><i class="fas fa-envelope"></i> info@fcs.com</p>
-                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
-                <p><i class="fas fa-map-marker-alt"></i> Mumbai, India</p>
-            </div>
-
         </div>
 
-        <div class="mech-bottom">
-            © 2025 FCES Engineering Pvt. Ltd. | Designed with ⚙ Precision
+        <!-- Bottom bar -->
+        <div class="site-footer-bottom">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+                <span class="site-footer-copy">&copy; @DateTime.Now.Year FCES Engineering Pvt. Ltd. All rights reserved.</span>
+                <ul class="site-footer-legal">
+                    <li><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                    <li><a asp-controller="Contact" asp-action="Index">Contact Us</a></li>
+                    <li>
+                        <button type="button" class="site-footer-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top">
+                            <i class="fas fa-arrow-up"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
         </div>
-
     </footer>
-    <!-- JS Scripts -->
+    <!-- ===================== END COMMON SITE FOOTER ===================== -->
+
+    <!-- JS Scripts (shared by every page) -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/js/site.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
         AOS.init({
             duration: 1200,
             once: true
         });
-
     </script>
-    
+
     <script>
-        const toggle = document.getElementById("menu-toggle");
-        const nav = document.getElementById("nav-list");
-        const overlay = document.getElementById("menu-overlay");
+        // FIXED HEADER: keep page content below the header on every page.
+        // The height is measured with the mobile menu closed, so opening the menu does not shift the page.
+        (function () {
+            const siteHeader = document.getElementById("site-header");
+            const siteNav = document.getElementById("siteNav");
+            if (!siteHeader) return;
 
-        toggle.addEventListener("click", () => {
-            toggle.classList.toggle("active");
-            nav.classList.toggle("active");
-            overlay.classList.toggle("active");
-        });
+            function setHeaderHeight() {
+                if (siteNav && (siteNav.classList.contains("show") || siteNav.classList.contains("collapsing"))) return;
+                document.documentElement.style.setProperty("--site-header-h", siteHeader.offsetHeight + "px");
+            }
 
-        overlay.addEventListener("click", () => {
-            toggle.classList.remove("active");
-            nav.classList.remove("active");
-            overlay.classList.remove("active");
-        });
+            setHeaderHeight();
+            window.addEventListener("resize", setHeaderHeight);
+            window.addEventListener("load", setHeaderHeight);
+        })();
     </script>
     @RenderSection("Scripts", required: false)
 </body>

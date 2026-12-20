@@ -67,11 +67,11 @@
     <!-- TOP DETAILS -->
     @* <div class="top-row">
         <span>Certificate No: <b>@Model.CertificateNo</b></span>
-        <span>Issue Date: <b>@Model.IssueDate.ToString("dd/MM/yyyy")</b></span>
+        <span>Issue Date: <b>@Model.IssueDate?.ToString("dd/MM/yyyy")</b></span>
     </div> *@
     <div class="top-row">
         <span>Certificate No: <b>@Model.CertificateNo</b></span>
-        <span>Issue Date: <b>@Model.IssueDate.ToString("dd/MM/yyyy")</b></span>
+        <span>Issue Date: <b>@Model.IssueDate?.ToString("dd/MM/yyyy")</b></span>
     </div>
     <!-- BODY -->
     <div class="body-text">

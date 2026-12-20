@@ -1,0 +1,117 @@
+﻿@model FCES.Models.Admin.ContactListViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var query = Model.Query;
+
+    string SortUrl(string column)
+    {
+        string dir = query.Sort == column && !query.Descending ? "desc" : "asc";
+        return Url.Action(Model.Action, new { status = query.Status, q = query.Q, pageSize = query.PageSize, sort = column, dir })!;
+    }
+    string SortIcon(string column) => query.Sort != column ? "fas fa-sort opacity-50" : (query.Descending ? "fas fa-sort-down" : "fas fa-sort-up");
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+
+        <partial name="_AdminNav" />
+        <partial name="_ListToolbar" model="Model" />
+
+        @if (!Model.ModuleReady)
+        {
+            <partial name="_ModuleSetupNotice" />
+        }
+
+        <div class="card admin-table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th><a href="@SortUrl("id")">ID <i class="@SortIcon("id")"></i></a></th>
+                            <th><a href="@SortUrl("name")">Name <i class="@SortIcon("name")"></i></a></th>
+                            <th><a href="@SortUrl("email")">Email <i class="@SortIcon("email")"></i></a></th>
+                            <th><a href="@SortUrl("mobile")">Mobile <i class="@SortIcon("mobile")"></i></a></th>
+                            <th><a href="@SortUrl("subject")">Subject <i class="@SortIcon("subject")"></i></a></th>
+                            <th>Message</th>
+                            <th><a href="@SortUrl("created")">Submitted <i class="@SortIcon("created")"></i></a></th>
+                            <th><a href="@SortUrl("reply")">Reply Status <i class="@SortIcon("reply")"></i></a></th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Items.Count == 0)
+                        {
+                            <tr><td colspan="9" class="text-center text-muted py-5"><i class="fas fa-inbox fa-2x d-block mb-2"></i>No contact enquiries found.</td></tr>
+                        }
+                        @foreach (var c in Model.Items)
+                        {
+                            bool longMessage = (c.Message?.Length ?? 0) > 60;
+                            <tr>
+                                <td class="text-muted">#@c.Id</td>
+                                <td class="fw-semibold">@(c.FullName ?? "—")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(c.Email))
+                                    {
+                                        <a href="mailto:@c.Email" class="admin-link">@c.Email</a>
+                                    }
+                                    else
+                                    {
+                                        <span>—</span>
+                                    }
+                                </td>
+                                <td>@(c.MobileNumber ?? "—")</td>
+                                <td>@(string.IsNullOrWhiteSpace(c.Subject) ? "—" : c.Subject)</td>
+                                <td class="admin-message">
+                                    @(string.IsNullOrWhiteSpace(c.Message) ? "—" : (longMessage ? c.Message!.Substring(0, 60) + "…" : c.Message))
+                                    @if (longMessage)
+                                    {
+                                        <button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline" data-bs-toggle="collapse" data-bs-target="#msg-@c.Id"
+                                                aria-expanded="false" aria-controls="msg-@c.Id">more</button>
+                                    }
+                                </td>
+                                <td class="text-nowrap">@(c.CreatedDate?.ToString("dd MMM yyyy, hh:mm tt") ?? "—")</td>
+                                <td>
+                                    @if (!Model.ModuleReady)
+                                    {
+                                        <span class="badge rounded-pill bg-light text-muted border admin-status">—</span>
+                                    }
+                                    else if (c.ReplyCount > 0)
+                                    {
+                                        <span class="badge rounded-pill bg-success-subtle text-success admin-status"><i class="fas fa-check me-1"></i>Replied</span>
+                                        <div class="small text-muted mt-1">@c.ReplyCount repl@(c.ReplyCount == 1 ? "y" : "ies")@(c.LastReplyDate.HasValue ? ", " + c.LastReplyDate.Value.ToString("dd MMM") : "")</div>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis admin-status">Awaiting reply</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    @if (Model.ModuleReady && !string.IsNullOrEmpty(c.Email))
+                                    {
+                                        <a class="btn btn-sm admin-btn-brand" asp-controller="AdminContact" asp-action="Reply" asp-route-id="@c.Id" title="Reply by email">
+                                            <i class="fas fa-reply me-1"></i>Reply
+                                        </a>
+                                    }
+                                    @if (!string.IsNullOrEmpty(c.MobileNumber))
+                                    {
+                                        <a class="btn btn-sm btn-outline-secondary" href="tel:@c.MobileNumber" title="Call"><i class="fas fa-phone"></i></a>
+                                    }
+                                </td>
+                            </tr>
+                            @if (longMessage)
+                            {
+                                <tr class="collapse admin-message-row" id="msg-@c.Id">
+                                    <td colspan="9"><strong>Message:</strong> @c.Message</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <partial name="_ListPager" model="Model" />
+    </div>
+</div>

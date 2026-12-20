@@ -1,0 +1,21 @@
+<!-- Certificate Activation email: sent when the admin activates a certificate with validity dates. -->
+<h1 style="margin:0 0 6px; font-size:22px; color:#03181a;">Your certificate is now active</h1>
+<p style="margin:0 0 18px; color:#6b7280;">Certificate activation confirmation</p>
+
+<p style="margin:0 0 14px;">Dear {{StudentName}},</p>
+<p style="margin:0 0 18px;">We are pleased to confirm that your certificate has been <strong style="color:#16a34a;">activated</strong>. The details are below.</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb; border-radius:10px; border-collapse:separate; margin:0 0 20px;">
+  <tr><td style="padding:12px 16px; width:42%; color:#6b7280; font-size:13px; border-bottom:1px solid #f0f1f3;">Certificate</td><td style="padding:12px 16px; font-weight:600; border-bottom:1px solid #f0f1f3;">{{CertificateName}}</td></tr>
+  <tr><td style="padding:12px 16px; color:#6b7280; font-size:13px; border-bottom:1px solid #f0f1f3;">Course</td><td style="padding:12px 16px; font-weight:600; border-bottom:1px solid #f0f1f3;">{{CourseName}}</td></tr>
+  <tr><td style="padding:12px 16px; color:#6b7280; font-size:13px; border-bottom:1px solid #f0f1f3;">Certificate No.</td><td style="padding:12px 16px; font-weight:600; border-bottom:1px solid #f0f1f3;">{{CertificateNo}}</td></tr>
+  <tr><td style="padding:12px 16px; color:#6b7280; font-size:13px; border-bottom:1px solid #f0f1f3;">Start date</td><td style="padding:12px 16px; font-weight:600; border-bottom:1px solid #f0f1f3;">{{StartDate}}</td></tr>
+  <tr><td style="padding:12px 16px; color:#6b7280; font-size:13px;">Expiry date</td><td style="padding:12px 16px; font-weight:600; color:#C13D63;">{{EndDate}}</td></tr>
+</table>
+
+<p style="margin:0 0 14px;">Your certificate is valid only during this period. Anyone can confirm it on our website using the certificate number:</p>
+<p style="margin:0 0 22px;">
+  <a href="{{VerificationUrl}}" style="display:inline-block; background:#C13D63; color:#ffffff; text-decoration:none; font-weight:600; padding:10px 20px; border-radius:22px;">Verify certificate</a>
+</p>
+<p style="margin:0 0 6px;">If you have any questions, reply to this email or contact us at {{CompanyEmail}}.</p>
+<p style="margin:0 0 20px;">Best regards,<br><strong>{{CompanyName}}</strong></p>

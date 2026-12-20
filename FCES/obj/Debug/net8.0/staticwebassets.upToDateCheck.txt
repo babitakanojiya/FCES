@@ -1,27 +1,99 @@
 wwwroot\css\aboutus.css
+wwwroot\css\admin.css
+wwwroot\css\allcertificate.css
 wwwroot\css\bkp\aboutus.css
+wwwroot\css\Contact.css
+wwwroot\css\course-page.css
+wwwroot\css\LoginCSS.css
+wwwroot\css\Manpower.css
+wwwroot\css\nondestruction.css
+wwwroot\css\Placement.css
+wwwroot\css\Registration.css
 wwwroot\css\site - Copy.css
 wwwroot\css\site.css
+wwwroot\css\Third-Party Mechanical.css
+wwwroot\css\training.css
 wwwroot\favicon.ico
 wwwroot\Image\About Advantech NDT Academy.png
+wwwroot\Image\ABOUT PLACEMENTS.jfif
+wwwroot\Image\about us body.jpg
+wwwroot\Image\about us new.jpg
 wwwroot\Image\aboutasbody.jpg
 wwwroot\Image\aboutasbodyimage.jfif
 wwwroot\Image\Aboutus.jpg
+wwwroot\Image\Best Platform.jfif
+wwwroot\Image\Blasting, Painting & Coating Inspection.jpg
+wwwroot\Image\Certificate verification.jfif
+wwwroot\Image\certificate\797c695e-4f03-4aa9-91a5-92eaeebaef74.jfif
+wwwroot\Image\certificate\certificate
+wwwroot\Image\certificate\certificate ui.html
+wwwroot\Image\certificate\htmlnewcertificate.html
+wwwroot\Image\certificate\new certificate.jfif
+wwwroot\Image\certificate\sign.png
+wwwroot\Image\certificate\signnew.jfif
+wwwroot\Image\certificate\stamp.png
+wwwroot\Image\Certified & Project-Ready Workforce.png
 wwwroot\Image\company details.jfif
+wwwroot\Image\Construction & Mechanical Manpower.jpg
 wwwroot\Image\Contact.jpg
+wwwroot\Image\Documentation & Final Dossier Review.jpg
+wwwroot\Image\Engineering Manpower.jpg
+wwwroot\Image\Fabrication & Manufacturing.png
 wwwroot\Image\FOURM CONSULTING AND ENGINEERS SERVICES.png
+wwwroot\Image\gear.png
 wwwroot\Image\Hedder home page1.jfif
+wwwroot\Image\Home1.png
+wwwroot\Image\home2.jfif
+wwwroot\Image\home3.jfif
 wwwroot\Image\image2.jfif
+wwwroot\Image\Independent & Reliable Inspection for Oil & Gas.jpg
+wwwroot\Image\Infrastructure.png
+wwwroot\Image\loginpage.jpg
 wwwroot\Image\logo.jpeg
+wwwroot\Image\Manpower Supply Services for header.jpg
+wwwroot\Image\Manpower Supply Services.jpg
 wwwroot\Image\Manpower.PNG
 wwwroot\Image\Map.png
+wwwroot\Image\Material Inspection.png
+wwwroot\Image\Mechanical Installation & Erection Inspection.jpg
+wwwroot\Image\mission.jpg
+wwwroot\Image\Missionand vission.png
+wwwroot\Image\NDT & Welding Manpower.jpg
+wwwroot\Image\Non-Destructive Testing & Inspection Services.jpg
 wwwroot\Image\Non-Destructive Testing (NDT) & Inspection.jpg
+wwwroot\Image\Non-Destructive Testing (NDT) Surveillance new.jpg
+wwwroot\Image\Non-Destructive Testing (NDT) Surveillance.jpg
+wwwroot\Image\Non-Destructive Testing add in hedder.jpg
 wwwroot\Image\Non-Destructive Testing.PNG
 wwwroot\Image\offlineclass.jpg
+wwwroot\Image\Oil and gas industry.png
 wwwroot\Image\onlineclass.png
+wwwroot\Image\onlineclassnew.jfif
+wwwroot\Image\Our Vision.jpg
+wwwroot\Image\Piping & Pipeline Inspection.jpg
+wwwroot\Image\Placement Criteria & Process.jfif
+wwwroot\Image\Placement.jfif
+wwwroot\Image\Power Sector.png
+wwwroot\Image\Pressure Vessel & Heat Exchanger Inspection.jpg
+wwwroot\Image\Project Support & Administration.jpg
+wwwroot\Image\Quality Control (QC) & Inspection Manpower new.jfif
+wwwroot\Image\Quality Control (QC) & Inspection Manpower.jpg
+wwwroot\Image\Quality Control (QC) & Inspection Manpower.png
+wwwroot\Image\Scope of Third-Party Mechanical Inspection Services.jpg
+wwwroot\Image\Storage Tank Inspection.jpg
+wwwroot\Image\Structural Steel Inspection.jpg
+wwwroot\Image\Supervision & Site Management.jpg
+wwwroot\Image\Testing, Commissioning & Pre-Start-up Inspection.jpg
+wwwroot\Image\Third-Party Mechanical hedder.jpg
+wwwroot\Image\Third-Party Mechanical Inspection Services for hedder.jpg
+wwwroot\Image\Third-Party Mechanical Inspection Services.jpg
 wwwroot\Image\Third-Party Mechanical Inspection.jpg
 wwwroot\Image\Third-Party Mechanical.PNG
 wwwroot\Image\Training & Skill.PNG
+wwwroot\Image\Training and Certification.jpg
+wwwroot\Image\Training heder.jpg
+wwwroot\Image\Welding & Fabrication Inspection.png
+wwwroot\Image\what is ndt.jpg
 wwwroot\Image\Why Choose FCES.jpg
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap.css
@@ -81,3 +153,6 @@ wwwroot\lib\jquery-validation\LICENSE.md
 wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
 wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
 wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\uploads\FCES685F2D03E6_certificate.png
+wwwroot\uploads\FCES685F2D03E6_photo.png
+wwwroot\uploads\FCES685F2D03E6_resume.pdf

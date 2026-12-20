@@ -1,0 +1,15 @@
+<!-- Contact Enquiry Reply email: {{ReplyHtml}} is the message written by the admin (encoded, line breaks kept). -->
+<p style="margin:0 0 14px;">Dear {{ContactName}},</p>
+
+{{ReplyHtml}}
+
+<p style="margin:18px 0 20px;">Best regards,<br><strong>{{AdminName}}</strong><br>{{CompanyName}}</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 20px;">
+  <tr>
+    <td style="border-left:3px solid #e5e7eb; padding:8px 14px; color:#6b7280; font-size:13px;">
+      <div style="font-weight:600; margin-bottom:4px;">Your enquiry ({{EnquiryDate}}):</div>
+      <div style="white-space:pre-wrap;">{{OriginalMessage}}</div>
+    </td>
+  </tr>
+</table>

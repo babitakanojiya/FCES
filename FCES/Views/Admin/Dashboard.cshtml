@@ -1,0 +1,118 @@
+﻿@model FCES.Models.Admin.AdminDashboardSummary
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    string Count(int? value) => value.HasValue ? value.Value.ToString("N0") : "—";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+
+        <partial name="_AdminNav" />
+
+        <!-- Page heading -->
+        <div class="admin-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="admin-title"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</h1>
+                <p class="admin-subtitle mb-0">Welcome, <strong>@User.Identity?.Name</strong>. Here is a summary of users, certificates and enquiries.</p>
+            </div>
+            <span class="admin-date"><i class="far fa-calendar-alt me-1"></i>@DateTime.Now.ToString("dddd, dd MMM yyyy")</span>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-triangle me-2"></i>@ViewBag.Error</div>
+        }
+
+        <!-- USER MANAGEMENT -->
+        <h2 class="admin-section-title">User Management</h2>
+        @if (!Model.UserStatusAvailable && ViewBag.Error == null)
+        {
+            <div class="alert alert-warning admin-setup-note" role="alert">
+                <i class="fas fa-info-circle me-2"></i>
+                Active / Inactive user counts need an <code>IsActive</code> column in the <code>Users</code> table, which does not exist yet.
+                Run <code>Database/Scripts/001_Add_IsActive_To_Users.sql</code> (after approval) to enable these cards.
+            </div>
+        }
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a class="admin-card card-success" asp-action="Users" asp-route-status="active">
+                    <div class="admin-card-icon"><i class="fas fa-user-check"></i></div>
+                    <div class="admin-card-body">
+                        <span class="admin-card-label">Active Users</span>
+                        <span class="admin-card-count">@Count(Model.ActiveUsers)</span>
+                        <span class="admin-card-hint">@(Model.UserStatusAvailable ? "Can log in" : "Setup needed")</span>
+                    </div>
+                    <i class="fas fa-chevron-right admin-card-arrow"></i>
+                </a>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a class="admin-card card-muted" asp-action="Users" asp-route-status="inactive">
+                    <div class="admin-card-icon"><i class="fas fa-user-slash"></i></div>
+                    <div class="admin-card-body">
+                        <span class="admin-card-label">Inactive Users</span>
+                        <span class="admin-card-count">@Count(Model.InactiveUsers)</span>
+                        <span class="admin-card-hint">@(Model.UserStatusAvailable ? "Deactivated accounts" : "Setup needed")</span>
+                    </div>
+                    <i class="fas fa-chevron-right admin-card-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- CERTIFICATE MANAGEMENT -->
+        <h2 class="admin-section-title">Certificate Management</h2>
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a class="admin-card card-primary" asp-action="Certificates" asp-route-status="active">
+                    <div class="admin-card-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="admin-card-body">
+                        <span class="admin-card-label">Active Certificates</span>
+                        <span class="admin-card-count">@Count(Model.ActiveCertificates)</span>
+                        <span class="admin-card-hint">Within @Model.CertificateValidityYears-year validity</span>
+                    </div>
+                    <i class="fas fa-chevron-right admin-card-arrow"></i>
+                </a>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a class="admin-card card-danger" asp-action="Certificates" asp-route-status="inactive">
+                    <div class="admin-card-icon"><i class="fas fa-ban"></i></div>
+                    <div class="admin-card-body">
+                        <span class="admin-card-label">Inactive Certificates</span>
+                        <span class="admin-card-count">@Count(Model.InactiveCertificates)</span>
+                        <span class="admin-card-hint">Expired or no issue date</span>
+                    </div>
+                    <i class="fas fa-chevron-right admin-card-arrow"></i>
+                </a>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a class="admin-card card-warning" asp-action="Certificates" asp-route-status="renewal">
+                    <div class="admin-card-icon"><i class="fas fa-sync-alt"></i></div>
+                    <div class="admin-card-body">
+                        <span class="admin-card-label">Renewal Certificates</span>
+                        <span class="admin-card-count">@Count(Model.RenewalCertificates)</span>
+                        <span class="admin-card-hint">Expiring in the next @Model.RenewalWindowDays days</span>
+                    </div>
+                    <i class="fas fa-chevron-right admin-card-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- CONTACT MANAGEMENT -->
+        <h2 class="admin-section-title">Contact Management</h2>
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a class="admin-card card-info" asp-action="Contacts">
+                    <div class="admin-card-icon"><i class="fas fa-address-book"></i></div>
+                    <div class="admin-card-body">
+                        <span class="admin-card-label">Total Contact Persons</span>
+                        <span class="admin-card-count">@Count(Model.TotalContacts)</span>
+                        <span class="admin-card-hint">Contact form enquiries</span>
+                    </div>
+                    <i class="fas fa-chevron-right admin-card-arrow"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>

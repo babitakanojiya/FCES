@@ -21,7 +21,6 @@ html {
 
 body {
     margin: 0;
-    margin-bottom: 60px;
     font-family: 'Segoe UI', Arial, sans-serif;
     background: #fff;
     color: #222;
@@ -32,122 +31,6 @@ body {
     margin: 0 auto;
     padding: 0 15px;
 }
-
-/* ============================= */
-/* HEADER */
-/* ============================= */
-
-.header {
-    background-color: #C13D63;
-    color: white;
-    padding: 10px 0;
-    border-bottom: 4px solid #000;
-}
-
-    .header .container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-.header-left img {
-    height: 60px;
-}
-
-.header-center h1 {
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.header-right {
-    font-size: 14px;
-    text-align: right;
-}
-
-/* ============================= */
-/* NAVBAR */
-/* ============================= */
-.navbar {
-    background: #03181a;
-    padding: 10px 0;
-    position: relative;
-    z-index: 9999;
-}
-.nav-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.nav-list {
-    display: flex;
-    list-style: none;
-    gap: 20px;
-    align-items: center;
-}
-
-/* HAMBURGER */
-.menu-toggle {
-    display: none;
-    width: 30px;
-    height: 22px;
-    position: relative;
-    cursor: pointer;
-    z-index: 10001;
-}
-    .menu-toggle span {
-        position: absolute;
-        width: 100%;
-        height: 3px;
-        background: #fff;
-        left: 0;
-        transition: 0.4s;
-    }
-        .menu-toggle span:nth-child(1) {
-            top: 0;
-        }
-
-        .menu-toggle span:nth-child(2) {
-            top: 9px;
-        }
-
-        .menu-toggle span:nth-child(3) {
-            top: 18px;
-        }
-    .menu-toggle.active span:nth-child(1) {
-        transform: rotate(45deg);
-        top: 9px;
-    }
-
-    .menu-toggle.active span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .menu-toggle.active span:nth-child(3) {
-        transform: rotate(-45deg);
-        top: 9px;
-    }
-    .nav-list li a {
-        color: #fff;
-        text-decoration: none;
-        font-size: 14px;
-        transition: 0.3s;
-    }
-
-       .nav-list li a:hover,
-        .nav-list li a.active {
-            color: #ffcc00;
-        }
-.login-btn a {
-    background: #ffcc00;
-    color: #000;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-weight: bold;
-}
-
-    .login-btn a:hover {
-        background: #ffc107;
-    }
 
 /* ============================= */
 /* HERO SECTION */
@@ -512,17 +395,6 @@ body {
     }
 }
 /* ============================= */
-/* FOOTER */
-/* ============================= */
-
-.site-footer {
-    background: var(--dark);
-    color: #ccc;
-    padding: 16px 0;
-    text-align: center;
-}
-
-/* ============================= */
 /* RESPONSIVE */
 /* ============================= */
 
@@ -541,153 +413,8 @@ body {
         flex: 0 0 100%;
     }
 }
-/*@media (max-width: 768px) {
-
-    .nav-list {
-        position: fixed;
-        top: 0;
-        left: -100%;
-        width: 280px;
-        height: 100vh;
-        background: #03181a;
-        flex-direction: column;
-        padding-top: 80px;
-        transition: 0.4s ease;
-        z-index: 10000;
-    }
-
-    .nav-list.active {
-        left: 0;
-    }
-
-    .menu-overlay {
-        position: fixed;
-        z-index: 9999;
-    }
-}
-
-*/
-.nav-list > li {
-    position: relative;
-}
-
-/* Dropdown container */
-.dropdown-menu {
-    position: absolute;
-    top: 120%;
-    left: 0;
-    min-width: 320px;
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 10px 0;
-    list-style: none;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(15px);
-    transition: all 0.35s ease;
-    z-index: 999;
-}
-
-    /* Dropdown items */
-    .dropdown-menu li {
-        width: 100%;
-    }
-
-        .dropdown-menu li a {
-            display: block;
-            padding: 12px 20px;
-            font-weight: 500;
-            color: #222;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-            /* Hover effect */
-            .dropdown-menu li a:hover {
-                background: #f2f6ff;
-                color: var(--primary);
-                padding-left: 25px;
-            }
-
-/* Show dropdown on hover */
-@media (min-width: 769px) {
-    .dropdown:hover > .dropdown-menu {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-}
-
-/* Arrow rotation effect */
-.dropdown > a {
-    transition: 0.3s ease;
-}
-
-.dropdown:hover > a {
-    color: var(--primary);
-}
-
-/*-------------------*/
-@media (max-width: 768px) {
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-list {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 280px;
-        height: 100vh;
-        background: linear-gradient(135deg,#03181a,#0a2a66);
-        flex-direction: column;
-        padding-top: 80px;
-        /* IMPORTANT */
-        transform: translateX(-100%);
-        transition: 0.4s ease;
-        z-index: 10000;
-        box-shadow: 5px 0 25px rgba(0,0,0,0.4);
-    }
-
-        .nav-list.active {
-            transform: translateX(0);
-        }
-
-        .nav-list li {
-            width: 100%;
-            padding: 15px 25px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
-
-            .nav-list li a {
-                display: block;
-                font-size: 16px;
-            }
-
-    /* OVERLAY */
-    .menu-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0,0,0,0.6);
-        backdrop-filter: blur(5px);
-        opacity: 0;
-        visibility: hidden;
-        transition: 0.3s;
-        z-index: 9999;
-    }
-
-        .menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-}
 /* ============================= */
-/* MOBILE DROPDOWN FIX */
+/* PAGE HELPERS */
 /* ============================= */
 html {
     scroll-behavior: smooth;
@@ -791,152 +518,6 @@ html {
     }
 }
 /*--------------------------------*/
-/* ============================= */
-/* MECHANICAL PREMIUM FOOTER */
-/* ============================= */
-
-.mech-footer {
-    position: relative;
-    background: linear-gradient(135deg, #020d0f, #0a2a66);
-    color: #ccc;
-    padding: 100px 0 30px;
-    overflow: hidden;
-}
-
-/* GLASS CONTAINER */
-.mech-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
-    backdrop-filter: blur(18px);
-    background: rgba(255,255,255,0.05);
-    padding: 40px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.1);
-}
-
-/* COLUMN */
-.mech-col h2,
-.mech-col h3 {
-    color: #fff;
-    margin-bottom: 15px;
-}
-
-.logo {
-    font-size: 28px;
-    color: #ffcc00;
-}
-
-/* TEXT */
-.mech-col p {
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* LINKS */
-.mech-col ul {
-    list-style: none;
-}
-
-    .mech-col ul li {
-        margin-bottom: 10px;
-        transition: 0.3s;
-    }
-
-        .mech-col ul li:hover {
-            transform: translateX(6px);
-            color: #ffcc00;
-        }
-
-/* SOCIAL */
-.mech-social {
-    margin-top: 20px;
-}
-
-    .mech-social a {
-        display: inline-block;
-        margin-right: 10px;
-        width: 40px;
-        height: 40px;
-        line-height: 40px;
-        text-align: center;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.08);
-        color: #fff;
-        transition: 0.4s;
-    }
-
-        .mech-social a:hover {
-            background: #ffcc00;
-            color: #000;
-            transform: rotate(360deg) scale(1.1);
-        }
-
-/* BOTTOM */
-.mech-bottom {
-    text-align: center;
-    margin-top: 40px;
-    font-size: 14px;
-    color: #aaa;
-}
-
-/* ============================= */
-/* WAVE ANIMATION */
-/* ============================= */
-
-.waves span {
-    position: absolute;
-    width: 200%;
-    height: 200px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 45%;
-    animation: wave 10s linear infinite;
-}
-
-    .waves span:nth-child(1) {
-        bottom: 0;
-        animation-duration: 12s;
-    }
-
-    .waves span:nth-child(2) {
-        bottom: 10px;
-        animation-duration: 8s;
-        opacity: 0.6;
-    }
-
-    .waves span:nth-child(3) {
-        bottom: 20px;
-        animation-duration: 6s;
-        opacity: 0.4;
-    }
-
-@keyframes wave {
-    from {
-        transform: translateX(0) rotate(0deg);
-    }
-
-    to {
-        transform: translateX(-50%) rotate(360deg);
-    }
-}
-
-/* ============================= */
-/* RESPONSIVE */
-/* ============================= */
-
-@media (max-width: 992px) {
-    .mech-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 576px) {
-    .mech-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-}
-
 /*---------------------------*/
 /* ================= ONLINE COURSES SECTION ================= */
 .premium-section {
@@ -1163,5 +744,647 @@ html {
         color: #fff;
     }
 
+/* ============================= */
+/* BOOTSTRAP COMPATIBILITY       */
+/* ============================= */
+/* Bootstrap's reboot adds margins / sizes to headings, paragraphs and lists.
+   The existing pages were designed with the "* { margin:0; padding:0 }" reset above,
+   so keep that behaviour for page content. Bootstrap classes (grid, utilities,
+   components) still work normally. */
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, figure {
+    margin: 0;
+}
 
+ul, ol {
+    padding-left: 0;
+}
 
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.17em; }
+h4 { font-size: 1em; }
+h5 { font-size: 0.83em; }
+h6 { font-size: 0.67em; }
+
+/* Never allow sideways scrolling on phones (some page animations start off-screen) */
+body {
+    overflow-x: hidden;
+}
+
+/* Home page: let cards wrap on phones instead of running off the screen */
+@media (max-width: 767.98px) {
+    .stats-cards {
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        flex: 1 1 50%;
+    }
+
+    .course-box.wide {
+        grid-column: auto;
+    }
+}
+
+/* ============================= */
+/* COMMON SITE HEADER            */
+/* ============================= */
+/* All values are set explicitly so page-level CSS cannot change the
+   header's font, height or spacing when moving between modules. */
+:root {
+    --site-brand: #C13D63;
+    --site-nav-bg: #03181a;
+    --site-header-h: 108px;   /* fallback; exact value set by JS in _Layout */
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --site-header-h: 67px;
+    }
+}
+
+body {
+    padding-top: var(--site-header-h);
+}
+
+html {
+    scroll-padding-top: var(--site-header-h);
+}
+
+.site-header {
+    z-index: 1030;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+    .site-header *,
+    .site-header *::before,
+    .site-header *::after {
+        box-sizing: border-box;
+    }
+
+/* --- Top info bar --- */
+.site-topbar {
+    background: var(--site-brand);
+    color: #fff;
+    font-size: 13px;
+    line-height: 20px;
+    padding: 6px 0;
+}
+
+    .site-topbar .container {
+        gap: 15px;
+    }
+
+    .site-topbar i {
+        margin-right: 5px;
+        opacity: 0.9;
+    }
+
+    .site-topbar a {
+        color: #fff;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .site-topbar a:hover {
+            color: #ffcc00;
+        }
+
+.topbar-sep {
+    margin: 0 10px;
+    opacity: 0.5;
+}
+
+/* --- Main navbar --- */
+.site-navbar {
+    background: var(--site-nav-bg);
+    padding: 10px 0;
+    border-bottom: 3px solid var(--site-brand);
+}
+
+/* Brand: logo + application name */
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 24px;
+    padding: 0;
+    text-decoration: none;
+}
+
+.site-logo {
+    height: 50px;
+    width: auto;
+    border-radius: 6px;
+    background: #fff;
+    padding: 2px;
+    display: block;
+}
+
+.site-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    white-space: normal;
+}
+
+.site-brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.site-brand-tagline {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 230px;
+}
+
+/* Links */
+.site-header .site-navbar .navbar-nav .nav-link {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+    .site-header .site-navbar .navbar-nav .nav-link:hover,
+    .site-header .site-navbar .navbar-nav .nav-link:focus,
+    .site-header .site-navbar .navbar-nav .nav-link.active,
+    .site-header .site-navbar .navbar-nav .show > .nav-link {
+        color: #ffcc00;
+    }
+
+    .site-header .site-navbar .navbar-nav .nav-link.active {
+        background: rgba(255, 204, 0, 0.08);
+    }
+
+/* Dropdown menus */
+.site-navbar .dropdown-menu {
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 0;
+    min-width: 300px;
+    font-size: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.site-navbar .dropdown-item {
+    padding: 10px 20px;
+    font-weight: 500;
+    color: #222;
+    white-space: normal;
+    transition: background 0.2s ease, color 0.2s ease, padding 0.2s ease;
+}
+
+    .site-navbar .dropdown-item:hover,
+    .site-navbar .dropdown-item:focus {
+        background: #f2f6ff;
+        color: var(--primary);
+        padding-left: 25px;
+    }
+
+    .site-navbar .dropdown-item.active,
+    .site-navbar .dropdown-item:active {
+        background: var(--site-brand);
+        color: #fff;
+    }
+
+/* Login / Logout button (scoped to the header so page ".btn" styles cannot change it) */
+.site-header .site-btn-login {
+    display: inline-block;
+    background: #ffcc00;
+    color: #000;
+    border: 0;
+    border-radius: 20px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    padding: 6px 18px;
+    transform: none;
+}
+
+    .site-header .site-btn-login:hover,
+    .site-header .site-btn-login:focus {
+        background: #ffc107;
+        color: #000;
+    }
+
+.site-nav-contact {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Hamburger */
+.site-toggler {
+    border-color: rgba(255, 255, 255, 0.35);
+    padding: 6px 10px;
+}
+
+    .site-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.35);
+    }
+
+/* Desktop (>= 1200px): open dropdowns on hover, CTA spacing */
+@media (min-width: 1200px) {
+    .site-navbar .dropdown:hover > .dropdown-menu {
+        display: block;
+        margin-top: 0;
+    }
+
+    .site-navbar .dropdown-menu {
+        margin-top: 0;
+    }
+
+    .site-nav-cta {
+        margin-left: 10px;
+    }
+}
+
+/* Desktop (>= 1200px; the container is max 1200px wide): spacing that keeps the menu on one line,
+   including the extra "Dashboard" item shown to administrators */
+@media (min-width: 1200px) {
+    .site-header .site-navbar .navbar-nav .nav-link {
+        padding: 10px 8px;
+        font-size: 13.5px;
+    }
+
+    .site-brand {
+        margin-right: 12px;
+    }
+
+    .site-brand-tagline {
+        max-width: 190px;
+    }
+
+    .site-header .site-btn-login {
+        padding: 6px 14px;
+    }
+}
+
+/* Tablet / mobile (< 1200px): collapsible menu below the bar */
+@media (max-width: 1199.98px) {
+    .site-navbar .navbar-collapse {
+        max-height: calc(100vh - var(--site-header-h));
+        overflow-y: auto;
+        margin-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 8px 0 12px;
+    }
+
+    .site-header .site-navbar .navbar-nav .nav-link {
+        padding: 12px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 0;
+    }
+
+        .site-header .site-navbar .navbar-nav .nav-link.active {
+            background: transparent;
+        }
+
+    .site-navbar .dropdown-menu {
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: none;
+        border-radius: 8px;
+        min-width: 0;
+        margin: 4px 0 8px;
+    }
+
+    .site-navbar .dropdown-item {
+        color: #fff;
+        padding: 10px 18px;
+    }
+
+        .site-navbar .dropdown-item:hover,
+        .site-navbar .dropdown-item:focus {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffcc00;
+            padding-left: 18px;
+        }
+
+    .site-nav-cta {
+        padding: 14px 6px 4px;
+    }
+
+        .site-header .site-nav-cta .site-btn-login {
+            display: block;
+            width: 100%;
+            padding: 10px 18px;
+        }
+
+    .site-nav-mobile-extra .nav-link {
+        border-bottom: 0;
+    }
+}
+
+/* Small phones */
+@media (max-width: 575.98px) {
+    .site-logo {
+        height: 42px;
+    }
+
+    .site-brand {
+        gap: 10px;
+        margin-right: 8px;
+    }
+
+    .site-brand-name {
+        font-size: 20px;
+    }
+
+    .site-brand-tagline {
+        font-size: 9px;
+        max-width: 170px;
+    }
+}
+
+/* Home page pop-ups use the class names "modal", "modal-content" and "close"
+   with their own JavaScript (not Bootstrap's). Keep their original look and
+   show them above the fixed header. */
+.modal {
+    z-index: 1055;
+}
+
+.modal-content {
+    display: block;
+    border: 0;
+}
+
+/* Do not print the site header (e.g. certificate print) */
+@media print {
+    .site-header {
+        display: none !important;
+    }
+
+    body {
+        padding-top: 0 !important;
+    }
+}
+
+/* ============================= */
+/* COMMON SITE FOOTER            */
+/* ============================= */
+/* Keeps the footer at the bottom of short pages and after the content on long pages */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.site-main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.site-footer {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #03181a 0%, #021012 100%);
+    border-top: 4px solid var(--site-brand);
+    color: rgba(255, 255, 255, 0.72);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.site-footer-main {
+    padding: 56px 0 40px;
+}
+
+/* Brand */
+.site-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+
+.site-footer-logo {
+    height: 52px;
+    width: auto;
+    border-radius: 8px;
+    background: #fff;
+    padding: 3px;
+}
+
+.site-footer-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.site-footer-name {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.site-footer-tagline {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    max-width: 220px;
+}
+
+.site-footer-about {
+    max-width: 360px;
+    margin-bottom: 20px;
+}
+
+.site-footer .site-footer-cta {
+    margin: 0;                 /* scoped so page-level ".btn" styles cannot change it */
+    transform: none;
+    background: var(--site-brand);
+    border: 0;
+    border-radius: 22px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 20px;
+}
+
+    .site-footer .site-footer-cta:hover,
+    .site-footer .site-footer-cta:focus {
+        background: #a32f52;
+        color: #fff;
+    }
+
+/* Column titles */
+.site-footer-title {
+    position: relative;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+}
+
+    .site-footer-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 32px;
+        height: 3px;
+        border-radius: 2px;
+        background: #ffcc00;
+    }
+
+/* Link lists */
+.site-footer-links,
+.site-footer-contact,
+.site-footer-legal {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .site-footer-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;          /* easy to tap on mobile */
+        color: rgba(255, 255, 255, 0.72);
+        text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+        .site-footer-links a i {
+            font-size: 12px;
+            color: var(--site-brand);
+            transition: color 0.2s ease;
+        }
+
+        .site-footer-links a:hover,
+        .site-footer-links a:focus {
+            color: #ffcc00;
+            transform: translateX(3px);
+        }
+
+            .site-footer-links a:hover i {
+                color: #ffcc00;
+            }
+
+/* Contact details */
+.site-footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.site-footer-contact i {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffcc00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.site-footer-contact a,
+.site-footer-contact span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;          /* easy to tap on mobile */
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+    .site-footer-contact a:hover {
+        color: #ffcc00;
+    }
+
+/* Bottom bar */
+.site-footer-bottom {
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    padding: 14px 0;
+}
+
+.site-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 22px;
+}
+
+    .site-footer-legal a {
+        display: inline-block;
+        padding: 6px 0;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+    }
+
+        .site-footer-legal a:hover {
+            color: #ffcc00;
+        }
+
+.site-footer-top {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+    .site-footer-top:hover,
+    .site-footer-top:focus {
+        background: #ffcc00;
+        border-color: #ffcc00;
+        color: #000;
+    }
+
+/* Tablet & mobile */
+@media (max-width: 767.98px) {
+    .site-footer-main {
+        padding: 40px 0 28px;
+    }
+
+    .site-footer-about {
+        max-width: none;
+    }
+
+    .site-footer-copy {
+        text-align: center;
+    }
+}
+
+@media print {
+    .site-footer {
+        display: none !important;
+    }
+}

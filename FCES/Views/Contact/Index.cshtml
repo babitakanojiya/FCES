@@ -3,7 +3,6 @@
 }
 <link href="~/css/contact.css" rel="stylesheet" />
 @model FCES.Models.ContactModel
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- HERO -->
 <div class="hero-section">
     <h1 class="hero-title" data-aos="fade-up">Contact Us</h1>
@@ -108,6 +107,12 @@
                     <input asp-for="Email" placeholder=" " required>
                     <label>Email ID</label>
                     <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-tag"></i>
+                    <input asp-for="Subject" placeholder=" " maxlength="200">
+                    <label>Subject (optional)</label>
                 </div>
 
                 <div class="form-group">
