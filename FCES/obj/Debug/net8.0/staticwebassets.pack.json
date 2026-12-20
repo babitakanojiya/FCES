@@ -1,340 +1,640 @@
 {
   "Files": [
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\FCES.bundle.scp.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\FCES.bundle.scp.css",
       "PackagePath": "staticwebassets\\FCES.55ar219ob2.bundle.scp.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\About Advantech NDT Academy.png",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\ABOUT PLACEMENTS.jfif",
+      "PackagePath": "staticwebassets\\Image\\ABOUT PLACEMENTS.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\About Advantech NDT Academy.png",
       "PackagePath": "staticwebassets\\Image\\About Advantech NDT Academy.png"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Aboutus.jpg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Aboutus.jpg",
       "PackagePath": "staticwebassets\\Image\\Aboutus.jpg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Contact.jpg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Best Platform.jfif",
+      "PackagePath": "staticwebassets\\Image\\Best Platform.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Blasting, Painting & Coating Inspection.jpg",
+      "PackagePath": "staticwebassets\\Image\\Blasting, Painting & Coating Inspection.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Certificate verification.jfif",
+      "PackagePath": "staticwebassets\\Image\\Certificate verification.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Certified & Project-Ready Workforce.png",
+      "PackagePath": "staticwebassets\\Image\\Certified & Project-Ready Workforce.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Construction & Mechanical Manpower.jpg",
+      "PackagePath": "staticwebassets\\Image\\Construction & Mechanical Manpower.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Contact.jpg",
       "PackagePath": "staticwebassets\\Image\\Contact.jpg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\FOURM CONSULTING AND ENGINEERS SERVICES.png",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Documentation & Final Dossier Review.jpg",
+      "PackagePath": "staticwebassets\\Image\\Documentation & Final Dossier Review.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Engineering Manpower.jpg",
+      "PackagePath": "staticwebassets\\Image\\Engineering Manpower.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\FOURM CONSULTING AND ENGINEERS SERVICES.png",
       "PackagePath": "staticwebassets\\Image\\FOURM CONSULTING AND ENGINEERS SERVICES.png"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Hedder home page1.jfif",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Fabrication & Manufacturing.png",
+      "PackagePath": "staticwebassets\\Image\\Fabrication & Manufacturing.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Hedder home page1.jfif",
       "PackagePath": "staticwebassets\\Image\\Hedder home page1.jfif"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Manpower.PNG",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Home1.png",
+      "PackagePath": "staticwebassets\\Image\\Home1.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Independent & Reliable Inspection for Oil & Gas.jpg",
+      "PackagePath": "staticwebassets\\Image\\Independent & Reliable Inspection for Oil & Gas.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Infrastructure.png",
+      "PackagePath": "staticwebassets\\Image\\Infrastructure.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Manpower Supply Services for header.jpg",
+      "PackagePath": "staticwebassets\\Image\\Manpower Supply Services for header.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Manpower Supply Services.jpg",
+      "PackagePath": "staticwebassets\\Image\\Manpower Supply Services.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Manpower.PNG",
       "PackagePath": "staticwebassets\\Image\\Manpower.PNG"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Map.png",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Map.png",
       "PackagePath": "staticwebassets\\Image\\Map.png"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing (NDT) & Inspection.jpg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Material Inspection.png",
+      "PackagePath": "staticwebassets\\Image\\Material Inspection.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Mechanical Installation & Erection Inspection.jpg",
+      "PackagePath": "staticwebassets\\Image\\Mechanical Installation & Erection Inspection.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Missionand vission.png",
+      "PackagePath": "staticwebassets\\Image\\Missionand vission.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\NDT & Welding Manpower.jpg",
+      "PackagePath": "staticwebassets\\Image\\NDT & Welding Manpower.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing & Inspection Services.jpg",
+      "PackagePath": "staticwebassets\\Image\\Non-Destructive Testing & Inspection Services.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing (NDT) & Inspection.jpg",
       "PackagePath": "staticwebassets\\Image\\Non-Destructive Testing (NDT) & Inspection.jpg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing.PNG",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing (NDT) Surveillance new.jpg",
+      "PackagePath": "staticwebassets\\Image\\Non-Destructive Testing (NDT) Surveillance new.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing (NDT) Surveillance.jpg",
+      "PackagePath": "staticwebassets\\Image\\Non-Destructive Testing (NDT) Surveillance.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing add in hedder.jpg",
+      "PackagePath": "staticwebassets\\Image\\Non-Destructive Testing add in hedder.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Non-Destructive Testing.PNG",
       "PackagePath": "staticwebassets\\Image\\Non-Destructive Testing.PNG"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Third-Party Mechanical Inspection.jpg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Oil and gas industry.png",
+      "PackagePath": "staticwebassets\\Image\\Oil and gas industry.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Our Vision.jpg",
+      "PackagePath": "staticwebassets\\Image\\Our Vision.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Piping & Pipeline Inspection.jpg",
+      "PackagePath": "staticwebassets\\Image\\Piping & Pipeline Inspection.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Placement Criteria & Process.jfif",
+      "PackagePath": "staticwebassets\\Image\\Placement Criteria & Process.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Placement.jfif",
+      "PackagePath": "staticwebassets\\Image\\Placement.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Power Sector.png",
+      "PackagePath": "staticwebassets\\Image\\Power Sector.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Pressure Vessel & Heat Exchanger Inspection.jpg",
+      "PackagePath": "staticwebassets\\Image\\Pressure Vessel & Heat Exchanger Inspection.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Project Support & Administration.jpg",
+      "PackagePath": "staticwebassets\\Image\\Project Support & Administration.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Quality Control (QC) & Inspection Manpower new.jfif",
+      "PackagePath": "staticwebassets\\Image\\Quality Control (QC) & Inspection Manpower new.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Quality Control (QC) & Inspection Manpower.jpg",
+      "PackagePath": "staticwebassets\\Image\\Quality Control (QC) & Inspection Manpower.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Quality Control (QC) & Inspection Manpower.png",
+      "PackagePath": "staticwebassets\\Image\\Quality Control (QC) & Inspection Manpower.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Scope of Third-Party Mechanical Inspection Services.jpg",
+      "PackagePath": "staticwebassets\\Image\\Scope of Third-Party Mechanical Inspection Services.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Storage Tank Inspection.jpg",
+      "PackagePath": "staticwebassets\\Image\\Storage Tank Inspection.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Structural Steel Inspection.jpg",
+      "PackagePath": "staticwebassets\\Image\\Structural Steel Inspection.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Supervision & Site Management.jpg",
+      "PackagePath": "staticwebassets\\Image\\Supervision & Site Management.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Testing, Commissioning & Pre-Start-up Inspection.jpg",
+      "PackagePath": "staticwebassets\\Image\\Testing, Commissioning & Pre-Start-up Inspection.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Third-Party Mechanical Inspection Services for hedder.jpg",
+      "PackagePath": "staticwebassets\\Image\\Third-Party Mechanical Inspection Services for hedder.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Third-Party Mechanical Inspection Services.jpg",
+      "PackagePath": "staticwebassets\\Image\\Third-Party Mechanical Inspection Services.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Third-Party Mechanical Inspection.jpg",
       "PackagePath": "staticwebassets\\Image\\Third-Party Mechanical Inspection.jpg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Third-Party Mechanical.PNG",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Third-Party Mechanical hedder.jpg",
+      "PackagePath": "staticwebassets\\Image\\Third-Party Mechanical hedder.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Third-Party Mechanical.PNG",
       "PackagePath": "staticwebassets\\Image\\Third-Party Mechanical.PNG"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Training & Skill.PNG",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Training & Skill.PNG",
       "PackagePath": "staticwebassets\\Image\\Training & Skill.PNG"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\Why Choose FCES.jpg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Training and Certification.jpg",
+      "PackagePath": "staticwebassets\\Image\\Training and Certification.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Training heder.jpg",
+      "PackagePath": "staticwebassets\\Image\\Training heder.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Welding & Fabrication Inspection.png",
+      "PackagePath": "staticwebassets\\Image\\Welding & Fabrication Inspection.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\Why Choose FCES.jpg",
       "PackagePath": "staticwebassets\\Image\\Why Choose FCES.jpg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\aboutasbody.jpg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\about us body.jpg",
+      "PackagePath": "staticwebassets\\Image\\about us body.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\about us new.jpg",
+      "PackagePath": "staticwebassets\\Image\\about us new.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\aboutasbody.jpg",
       "PackagePath": "staticwebassets\\Image\\aboutasbody.jpg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\aboutasbodyimage.jfif",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\aboutasbodyimage.jfif",
       "PackagePath": "staticwebassets\\Image\\aboutasbodyimage.jfif"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\company details.jfif",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\797c695e-4f03-4aa9-91a5-92eaeebaef74.jfif",
+      "PackagePath": "staticwebassets\\Image\\certificate\\797c695e-4f03-4aa9-91a5-92eaeebaef74.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\certificate",
+      "PackagePath": "staticwebassets\\Image\\certificate"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\certificate ui.html",
+      "PackagePath": "staticwebassets\\Image\\certificate\\certificate ui.html"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\htmlnewcertificate.html",
+      "PackagePath": "staticwebassets\\Image\\certificate\\htmlnewcertificate.html"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\new certificate.jfif",
+      "PackagePath": "staticwebassets\\Image\\certificate\\new certificate.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\sign.png",
+      "PackagePath": "staticwebassets\\Image\\certificate\\sign.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\signnew.jfif",
+      "PackagePath": "staticwebassets\\Image\\certificate\\signnew.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\certificate\\stamp.png",
+      "PackagePath": "staticwebassets\\Image\\certificate\\stamp.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\company details.jfif",
       "PackagePath": "staticwebassets\\Image\\company details.jfif"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\image2.jfif",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\gear.png",
+      "PackagePath": "staticwebassets\\Image\\gear.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\home2.jfif",
+      "PackagePath": "staticwebassets\\Image\\home2.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\home3.jfif",
+      "PackagePath": "staticwebassets\\Image\\home3.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\image2.jfif",
       "PackagePath": "staticwebassets\\Image\\image2.jfif"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\logo.jpeg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\loginpage.jpg",
+      "PackagePath": "staticwebassets\\Image\\loginpage.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\logo.jpeg",
       "PackagePath": "staticwebassets\\Image\\logo.jpeg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\offlineclass.jpg",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\mission.jpg",
+      "PackagePath": "staticwebassets\\Image\\mission.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\offlineclass.jpg",
       "PackagePath": "staticwebassets\\Image\\offlineclass.jpg"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\Image\\onlineclass.png",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\onlineclass.png",
       "PackagePath": "staticwebassets\\Image\\onlineclass.png"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\css\\aboutus.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\onlineclassnew.jfif",
+      "PackagePath": "staticwebassets\\Image\\onlineclassnew.jfif"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\Image\\what is ndt.jpg",
+      "PackagePath": "staticwebassets\\Image\\what is ndt.jpg"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\Contact.css",
+      "PackagePath": "staticwebassets\\css\\Contact.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\LoginCSS.css",
+      "PackagePath": "staticwebassets\\css\\LoginCSS.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\Manpower.css",
+      "PackagePath": "staticwebassets\\css\\Manpower.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\Placement.css",
+      "PackagePath": "staticwebassets\\css\\Placement.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\Registration.css",
+      "PackagePath": "staticwebassets\\css\\Registration.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\Third-Party Mechanical.css",
+      "PackagePath": "staticwebassets\\css\\Third-Party Mechanical.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\aboutus.css",
       "PackagePath": "staticwebassets\\css\\aboutus.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\css\\bkp\\aboutus.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\admin.css",
+      "PackagePath": "staticwebassets\\css\\admin.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\allcertificate.css",
+      "PackagePath": "staticwebassets\\css\\allcertificate.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\bkp\\aboutus.css",
       "PackagePath": "staticwebassets\\css\\bkp\\aboutus.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\css\\site - Copy.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\course-page.css",
+      "PackagePath": "staticwebassets\\css\\course-page.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\nondestruction.css",
+      "PackagePath": "staticwebassets\\css\\nondestruction.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\site - Copy.css",
       "PackagePath": "staticwebassets\\css\\site - Copy.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\css\\site.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\favicon.ico",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\css\\training.css",
+      "PackagePath": "staticwebassets\\css\\training.css"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\js\\site.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\LICENSE",
       "PackagePath": "staticwebassets\\lib\\bootstrap"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery\\dist\\jquery.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
     },
     {
-      "Id": "F:\\Babita\\new application for bro\\FCES data\\FCES\\FCES\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\uploads\\FCES685F2D03E6_certificate.png",
+      "PackagePath": "staticwebassets\\uploads\\FCES685F2D03E6_certificate.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\uploads\\FCES685F2D03E6_photo.png",
+      "PackagePath": "staticwebassets\\uploads\\FCES685F2D03E6_photo.png"
+    },
+    {
+      "Id": "F:\\Babita\\project\\12 nov 2026\\FCES\\FCES\\wwwroot\\uploads\\FCES685F2D03E6_resume.pdf",
+      "PackagePath": "staticwebassets\\uploads\\FCES685F2D03E6_resume.pdf"
     },
     {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.FCES.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",

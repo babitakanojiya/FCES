@@ -1,0 +1,161 @@
+﻿@model FCES.Models.Admin.ActivateCertificateViewModel
+@{
+    ViewData["Title"] = "Activate Certificate";
+    var c = Model.Certificate;
+    string Date(DateTime? d) => d?.ToString("dd MMM yyyy") ?? "—";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+        <partial name="_AdminNav" />
+
+        <div class="admin-heading mb-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb admin-breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Certificates">Certificate Management</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Activate</li>
+                </ol>
+            </nav>
+            <h1 class="admin-title"><i class="fas fa-power-off me-2"></i>Activate Certificate</h1>
+            <p class="admin-subtitle mb-0">Set the validity period. The certificate is Pending before the start date, Active until the end date, then Expired.</p>
+        </div>
+
+        @if (TempData["AdminError"] != null)
+        {
+            <div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>@TempData["AdminError"]</div>
+        }
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger admin-validation"></div>
+
+        <div class="row g-4">
+            <!-- certificate & student details -->
+            <div class="col-12 col-lg-5">
+                <div class="card admin-table-card h-100">
+                    <div class="card-body p-4">
+                        <h2 class="admin-card-heading">Certificate details</h2>
+                        <dl class="admin-details mb-0">
+                            <dt>Certificate No.</dt><dd>@c.CertificateNo</dd>
+                            <dt>Certificate</dt><dd>@(c.CertificateName ?? "—")</dd>
+                            <dt>Course</dt><dd>@(c.CourseName ?? "—")</dd>
+                            <dt>Issue date</dt><dd>@Date(c.IssueDate)</dd>
+                            <dt>Current status</dt><dd><span class="badge rounded-pill bg-secondary-subtle text-secondary admin-status">@c.Status</span></dd>
+                            @if (c.ValidFrom.HasValue)
+                            {
+                                <dt>Previous validity</dt><dd>@Date(c.ValidFrom) – @Date(c.ValidTo)</dd>
+                            }
+                        </dl>
+                        <hr />
+                        <h2 class="admin-card-heading">Student</h2>
+                        <dl class="admin-details mb-0">
+                            <dt>Name</dt><dd>@(c.StudentName ?? "—")</dd>
+                            <dt>Email</dt><dd>@(c.StudentEmail ?? "Not linked to a student yet")</dd>
+                            @if (!string.IsNullOrEmpty(c.StudentMobile))
+                            {
+                                <dt>Mobile</dt><dd>@c.StudentMobile</dd>
+                            }
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <!-- activation form -->
+            <div class="col-12 col-lg-7">
+                <form method="post" asp-action="Activate" asp-route-id="@c.Id" class="card admin-table-card h-100" id="activate-form">
+                    <div class="card-body p-4">
+                        <h2 class="admin-card-heading">Validity period</h2>
+                        <input type="hidden" asp-for="Input.CertificateId" />
+
+                        @if (c.UserId == null)
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="student-select">Student <span class="text-danger">*</span></label>
+                                <select id="student-select" name="Input.UserId" class="form-select">
+                                    <option value="">— Select the student this certificate belongs to —</option>
+                                    @foreach (var s in Model.Students)
+                                    {
+                                        <option value="@s.Id" selected="@(Model.Input.UserId == s.Id)">@s.Name (@s.Email)</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Input.UserId" class="text-danger small"></span>
+                                <div class="form-text">The activation email is sent to the selected student's registered email address.</div>
+                            </div>
+                        }
+
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <label asp-for="Input.StartDate" class="form-label fw-semibold">Start date <span class="text-danger">*</span></label>
+                                <input asp-for="Input.StartDate" type="date" class="form-control" id="start-date" required />
+                                <span asp-validation-for="Input.StartDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label asp-for="Input.EndDate" class="form-label fw-semibold">End date <span class="text-danger">*</span></label>
+                                <input asp-for="Input.EndDate" type="date" class="form-control" id="end-date" required />
+                                <span asp-validation-for="Input.EndDate" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="small mt-2" id="period-info"></div>
+
+                        <div class="form-check mt-3">
+                            <input asp-for="Input.SendEmail" class="form-check-input" />
+                            <label asp-for="Input.SendEmail" class="form-check-label">Email the activation confirmation to the student</label>
+                        </div>
+                        @if (!Model.SmtpConfigured)
+                        {
+                            <div class="alert alert-warning small mt-3 mb-0">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Email is not configured on the server yet. The certificate will be activated, and the email will be recorded as <strong>Failed</strong> so it can be resent later.
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer bg-white d-flex flex-wrap gap-2 justify-content-end p-3">
+                        <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Certificates">Cancel</a>
+                        <button type="submit" class="btn btn-success" id="activate-btn" @(c.CanActivate ? "" : "disabled")>
+                            <i class="fas fa-power-off me-1"></i>Activate Certificate
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const start = document.getElementById("start-date");
+            const end = document.getElementById("end-date");
+            const info = document.getElementById("period-info");
+            const btn = document.getElementById("activate-btn");
+            const form = document.getElementById("activate-form");
+
+            // "yyyy-mm-dd" as a local date (new Date("yyyy-mm-dd") would be UTC midnight)
+            function localDate(v) { const p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+
+            function check() {
+                end.min = start.value || "";
+                if (!start.value || !end.value) { info.textContent = ""; return true; }
+                const s = localDate(start.value), e = localDate(end.value);
+                if (e < s) {
+                    info.className = "small mt-2 text-danger";
+                    info.textContent = "The end date must be the same as or later than the start date.";
+                    return false;
+                }
+                const days = Math.round((e - s) / 86400000) + 1;
+                const today = new Date(); today.setHours(0, 0, 0, 0);
+                info.className = "small mt-2 text-muted";
+                info.textContent = "Valid for " + days + " day" + (days === 1 ? "" : "s") + (s > today ? " (status will be Pending until the start date)." : ".");
+                return true;
+            }
+            start.addEventListener("change", check);
+            end.addEventListener("change", check);
+            check();
+
+            // prevent double submission
+            form.addEventListener("submit", function (e) {
+                if (!check()) { e.preventDefault(); return; }
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Activating...';
+            });
+        })();
+    </script>
+}

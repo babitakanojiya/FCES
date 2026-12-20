@@ -13,6 +13,9 @@ namespace FCES.Models
         [Required]
         public string Email { get; set; }
 
-        public string Message { get; set; }
+        [StringLength(200)]
+        public string? Subject { get; set; }
+
+        public string? Message { get; set; }
     }
 }

@@ -18,8 +18,10 @@ namespace FCES.Models
         [Required]
         public string Password { get; set; }
 
-        public string Course { get; set; }
+        public string? Course { get; set; }
 
         public string Role { get; set; }
+
+        public DateTime? CreatedDate { get; set; }
     }
 }

@@ -1,0 +1,113 @@
+﻿@model FCES.Models.Admin.AdminListViewModel
+@*
+    Shared page heading, status tabs and search / filter bar for the admin record lists.
+*@
+@{
+    var q = Model.Query;
+    string placeholder = Model.Action switch
+    {
+        "Certificates" => "Search by certificate no, name, company, method...",
+        "Contacts" => "Search by name, email, mobile, subject or message...",
+        "Index" => "Search by recipient email or subject...",
+        _ => "Search by name, email, mobile or course..."
+    };
+}
+
+<div class="admin-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb admin-breadcrumb mb-1">
+                <li class="breadcrumb-item"><a asp-action="Dashboard"><i class="fas fa-tachometer-alt me-1"></i>Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+            </ol>
+        </nav>
+        <h1 class="admin-title"><i class="@Model.Icon me-2"></i>@Model.Title</h1>
+        <p class="admin-subtitle mb-0">@Model.Subtitle</p>
+    </div>
+    <span class="badge admin-total-badge">@Model.TotalCount.ToString("N0") record@(Model.TotalCount == 1 ? "" : "s")</span>
+</div>
+
+@if (TempData["AdminSuccess"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>@TempData["AdminSuccess"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["AdminError"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>@TempData["AdminError"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-triangle me-2"></i>@Model.ErrorMessage</div>
+}
+
+@if (Model.StatusTabs.Count > 0)
+{
+    <ul class="nav nav-pills admin-tabs mb-3">
+        @foreach (var tab in Model.StatusTabs)
+        {
+            <li class="nav-item">
+                <a class="nav-link @(q.Status == tab.Value ? "active" : "")"
+                   asp-action="@Model.Action" asp-route-status="@tab.Value" asp-route-q="@q.Q" asp-route-role="@q.Role"
+                   asp-route-pageSize="@q.PageSize" asp-route-sort="@q.Sort" asp-route-dir="@q.Dir"
+                   asp-all-route-data="Model.ExtraRouteValues">@tab.Label</a>
+            </li>
+        }
+    </ul>
+}
+
+<form method="get" asp-action="@Model.Action" class="admin-toolbar card card-body mb-3">
+    <input type="hidden" name="status" value="@q.Status" />
+    <input type="hidden" name="sort" value="@q.Sort" />
+    <input type="hidden" name="dir" value="@q.Dir" />
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md">
+            <label class="form-label small text-muted mb-1" for="admin-search">Search</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="search" id="admin-search" name="q" value="@q.Q" class="form-control" placeholder="@placeholder" maxlength="100" />
+            </div>
+        </div>
+        @if (Model.Action == "Users")
+        {
+            <div class="col-6 col-md-auto">
+                <label class="form-label small text-muted mb-1" for="admin-role">Role</label>
+                <select id="admin-role" name="role" class="form-select">
+                    <option value="" selected="@(q.Role == null)">All roles</option>
+                    <option value="Admin" selected="@(string.Equals(q.Role, "Admin", StringComparison.OrdinalIgnoreCase))">Admin</option>
+                    <option value="User" selected="@(string.Equals(q.Role, "User", StringComparison.OrdinalIgnoreCase))">User</option>
+                </select>
+            </div>
+        }
+        @if (Model is FCES.Models.Admin.EmailLogListViewModel emailModel)
+        {
+            <div class="col-6 col-md-auto">
+                <label class="form-label small text-muted mb-1" for="admin-type">Email type</label>
+                <select id="admin-type" name="type" class="form-select">
+                    <option value="" selected="@(emailModel.EmailType == null)">All types</option>
+                    <option value="CertificateActivation" selected="@(emailModel.EmailType == "CertificateActivation")">Certificate activation</option>
+                    <option value="CertificateGenerated" selected="@(emailModel.EmailType == "CertificateGenerated")">Certificate generated</option>
+                    <option value="ContactReply" selected="@(emailModel.EmailType == "ContactReply")">Contact reply</option>
+                </select>
+            </div>
+        }
+        <div class="col-6 col-md-auto">
+            <label class="form-label small text-muted mb-1" for="admin-pagesize">Rows</label>
+            <select id="admin-pagesize" name="pageSize" class="form-select">
+                @foreach (var size in FCES.Models.Admin.ListQuery.AllowedPageSizes)
+                {
+                    <option value="@size" selected="@(q.PageSize == size)">@size</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-auto d-flex gap-2">
+            <button type="submit" class="btn btn-primary admin-btn flex-fill"><i class="fas fa-filter me-1"></i>Apply</button>
+            <a class="btn btn-outline-secondary flex-fill" asp-action="@Model.Action" asp-route-status="@q.Status">Reset</a>
+        </div>
+    </div>
+</form>

@@ -13,13 +13,16 @@ namespace FCES.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(string? certificateNo)
         {
+            // Link from the QR code on a certificate: /Certificate_Verification?certificateNo=...
+            if (!string.IsNullOrWhiteSpace(certificateNo))
+                return Verify(certificateNo.Trim());
+
             return View();
         }
 
         [HttpPost]
-       
         public IActionResult Verify(string certificateNo)
         {
             ViewBag.HasSearched = true;

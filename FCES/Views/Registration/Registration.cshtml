@@ -1,7 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Registration";
 }
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="~/css/Registration.css" rel="stylesheet" />
 <script>
     function closePopup() {
@@ -14,6 +13,11 @@
     <p class="subtitle">
         Stay ahead in your career. Register with us to receive timely job opportunities and professional certification support.
     </p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
+    }
 
     <form method="post" asp-action="Register" enctype="multipart/form-data">
 
@@ -124,20 +128,20 @@
                 <!-- PHOTO -->
                 <div class="upload-box">
                     <label>Upload Photo</label>
-                    <input type="file" name="Photo" accept="image/*" />
+                    <input type="file" name="Photo" accept=".jpg,.jpeg,.png,.webp" />
                     <img id="photoPreview" class="preview" />
                 </div>
 
                 <!-- RESUME -->
                 <div class="upload-box">
                     <label>Upload Resume</label>
-                    <input type="file" name="Resume" />
+                    <input type="file" name="Resume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
                 </div>
 
                 <!-- CERTIFICATE -->
                 <div class="upload-box">
                     <label>Upload Certificate</label>
-                    <input type="file" name="Certificate" />
+                    <input type="file" name="Certificate" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
                 </div>
 
             </div>

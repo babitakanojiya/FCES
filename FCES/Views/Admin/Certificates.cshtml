@@ -1,0 +1,150 @@
+﻿@model FCES.Models.Admin.CertificateListViewModel
+@using FCES.Models.Admin
+@inject Microsoft.Extensions.Options.IOptions<DashboardOptions> DashboardSettings
+@{
+    int renewalWindowDays = DashboardSettings.Value.RenewalWindowDays;
+    string currentUrl = Context.Request.Path + Context.Request.QueryString;
+    ViewData["Title"] = Model.Title;
+    var query = Model.Query;
+
+    string SortUrl(string column)
+    {
+        string dir = query.Sort == column && !query.Descending ? "desc" : "asc";
+        return Url.Action(Model.Action, new { status = query.Status, q = query.Q, pageSize = query.PageSize, sort = column, dir })!;
+    }
+    string SortIcon(string column) => query.Sort != column ? "fas fa-sort opacity-50" : (query.Descending ? "fas fa-sort-down" : "fas fa-sort-up");
+
+    string StatusBadge(string status) => status switch
+    {
+        CertificateStatus.Active => "bg-success-subtle text-success",
+        CertificateStatus.Pending => "bg-info-subtle text-info-emphasis",
+        CertificateStatus.Expired => "bg-danger-subtle text-danger",
+        _ => "bg-secondary-subtle text-secondary"
+    };
+    string Date(DateTime? d) => d?.ToString("dd MMM yyyy") ?? "—";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="admin-page">
+    <div class="container py-4">
+
+        <partial name="_AdminNav" />
+        <partial name="_ListToolbar" model="Model" />
+
+        @if (!Model.ModuleReady)
+        {
+            <partial name="_ModuleSetupNotice" />
+        }
+        else
+        {
+            <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
+                <a class="btn admin-btn-brand" asp-controller="AdminCertificate" asp-action="Generate"><i class="fas fa-file-signature me-1"></i>Generate Certificate</a>
+            </div>
+        }
+
+        <div class="card admin-table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th><a href="@SortUrl("id")">ID <i class="@SortIcon("id")"></i></a></th>
+                            <th><a href="@SortUrl("name")">Student Name <i class="@SortIcon("name")"></i></a></th>
+                            <th><a href="@SortUrl("email")">Student Email <i class="@SortIcon("email")"></i></a></th>
+                            <th><a href="@SortUrl("course")">Course Name <i class="@SortIcon("course")"></i></a></th>
+                            <th><a href="@SortUrl("certname")">Certificate <i class="@SortIcon("certname")"></i></a></th>
+                            <th><a href="@SortUrl("issued")">Issue Date <i class="@SortIcon("issued")"></i></a></th>
+                            <th><a href="@SortUrl("expiry")">Expiry Date <i class="@SortIcon("expiry")"></i></a></th>
+                            <th><a href="@SortUrl("status")">Status <i class="@SortIcon("status")"></i></a></th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Items.Count == 0)
+                        {
+                            <tr><td colspan="9" class="text-center text-muted py-5"><i class="fas fa-inbox fa-2x d-block mb-2"></i>No certificates found.</td></tr>
+                        }
+                        @foreach (var c in Model.Items)
+                        {
+                            <tr>
+                                <td class="text-muted">#@c.Id</td>
+                                <td class="fw-semibold">@(c.StudentName ?? "—")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(c.StudentEmail))
+                                    {
+                                        <a href="mailto:@c.StudentEmail" class="admin-link">@c.StudentEmail</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Not linked</span>
+                                    }
+                                </td>
+                                <td>@(c.CourseName ?? "—")</td>
+                                <td>
+                                    <div>@(c.CertificateName ?? "—")</div>
+                                    <div class="small text-muted text-nowrap">@c.CertificateNo</div>
+                                </td>
+                                <td class="text-nowrap">@Date(c.IssueDate)</td>
+                                <td class="text-nowrap">
+                                    @Date(c.ExpiryDate)
+                                    @if (c.ValidFrom.HasValue)
+                                    {
+                                        <div class="small text-muted">from @Date(c.ValidFrom)</div>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill admin-status @StatusBadge(c.Status)">@c.Status</span>
+                                    @if (c.LastEmailStatus == EmailStatus.Failed)
+                                    {
+                                        <a class="d-block small text-danger mt-1 text-decoration-none" asp-controller="AdminEmail" asp-action="Index" asp-route-q="@c.StudentEmail" asp-route-status="failed" title="Last email failed - open Email History to resend">
+                                            <i class="fas fa-exclamation-circle"></i> Email failed
+                                        </a>
+                                    }
+                                    else if (c.LastEmailStatus == EmailStatus.Sent)
+                                    {
+                                        <span class="d-block small text-success mt-1"><i class="fas fa-check-circle"></i> Emailed</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    @if (Model.ModuleReady && c.CanActivate)
+                                    {
+                                        <a class="btn btn-sm btn-success" asp-controller="AdminCertificate" asp-action="Activate" asp-route-id="@c.Id" title="Activate with validity dates">
+                                            <i class="fas fa-power-off me-1"></i>Activate
+                                        </a>
+                                    }
+                                    @if (Model.ModuleReady && c.CanSendRenewal(renewalWindowDays))
+                                    {
+                                        <form method="post" asp-controller="AdminCertificate" asp-action="SendRenewal" asp-route-id="@c.Id" class="d-inline"
+                                              onsubmit="return confirm('Email a renewal reminder to @c.StudentEmail?');">
+                                            <input type="hidden" name="returnUrl" value="@currentUrl" />
+                                            <button type="submit" class="btn btn-sm btn-outline-warning" title="Email a renewal reminder to the student">
+                                                <i class="fas fa-bell"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    @if (c.HasPdf)
+                                    {
+                                        <a class="btn btn-sm btn-outline-dark" asp-controller="AdminCertificate" asp-action="Download" asp-route-id="@c.Id" target="_blank" title="Open certificate PDF">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </a>
+                                    }
+                                    <a class="btn btn-sm btn-outline-primary" href="/Certificate_Verification?certificateNo=@Uri.EscapeDataString(c.CertificateNo)" target="_blank" title="Open public verification page">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="text-muted small mt-2 mb-0">
+            <i class="fas fa-info-circle me-1"></i>Status is calculated from the validity dates: <strong>Pending</strong> before the start date,
+            <strong>Active</strong> between start and end date, <strong>Expired</strong> after the end date. Certificates without validity dates use
+            issue date + validity years from <code>appsettings.json</code>.
+        </p>
+
+        <partial name="_ListPager" model="Model" />
+    </div>
+</div>

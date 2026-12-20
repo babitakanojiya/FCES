@@ -4,6 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- SMTP password is stored with: dotnet user-secrets set "Smtp:Password" "..." (never in source code) -->
+    <UserSecretsId>fces-2a0794c4-3683-46eb-9fce-5b1b26ce0033</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,6 +13,11 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
     
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- HTML email templates: copied to the output / publish folder -->
+    <None Update="EmailTemplates\**\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

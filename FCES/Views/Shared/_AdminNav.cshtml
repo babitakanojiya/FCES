@@ -1,0 +1,24 @@
+﻿@*
+    Admin sub-navigation, shown at the top of every admin page (same position and style on every page).
+*@
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    var act = ViewContext.RouteData.Values["action"]?.ToString();
+    string Active(string c, string a) => ctrl == c && act == a ? "active" : "";
+}
+<nav class="admin-subnav mb-4" aria-label="Admin sections">
+    <a class="admin-subnav-link @Active("Admin", "Dashboard")" asp-controller="Admin" asp-action="Dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a class="admin-subnav-link @Active("Admin", "Users")" asp-controller="Admin" asp-action="Users"><i class="fas fa-users"></i><span>Users</span></a>
+    <a class="admin-subnav-link @(ctrl == "Admin" && act == "Certificates" || ctrl == "AdminCertificate" && act == "Activate" ? "active" : "")" asp-controller="Admin" asp-action="Certificates"><i class="fas fa-certificate"></i><span>Certificate Management</span></a>
+    <a class="admin-subnav-link @Active("AdminCertificate", "Generate")" asp-controller="AdminCertificate" asp-action="Generate"><i class="fas fa-file-signature"></i><span>Generate Certificate</span></a>
+    <a class="admin-subnav-link @(ctrl == "Admin" && act == "Contacts" || ctrl == "AdminContact" ? "active" : "")" asp-controller="Admin" asp-action="Contacts"><i class="fas fa-address-book"></i><span>Contacts</span></a>
+    <a class="admin-subnav-link @(ctrl == "AdminEmail" ? "active" : "")" asp-controller="AdminEmail" asp-action="Index"><i class="fas fa-envelope-open-text"></i><span>Email History</span></a>
+</nav>
+<script>
+    // on small screens, scroll the menu so the current section is visible
+    (function () {
+        var active = document.querySelector(".admin-subnav .admin-subnav-link.active");
+        if (active && active.parentElement.scrollWidth > active.parentElement.clientWidth)
+            active.parentElement.scrollLeft = active.offsetLeft - 12;
+    })();
+</script>
